@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="288" viewBox="0 0 1200 288" role="img" aria-labelledby="title desc">
+  <title id="title">STEMHUB · B.E.S.T Project Resource Library</title>
+  <desc id="desc">A stack of blue archive sheets beneath a copper orbit on a midnight-blue field.</desc>
+  <defs>
+    <linearGradient id="night" x2="1" y2=".28" gradientUnits="objectBoundingBox">
+      <stop stop-color="#0c1a29"/><stop offset=".5" stop-color="#112737"/><stop offset="1" stop-color="#264958"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#649ba6" stop-opacity=".35"/><stop offset="1" stop-color="#649ba6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ceebe6"/><stop offset=".45" stop-color="#90c4ce"/><stop offset="1" stop-color="#558fa7"/>
+    </linearGradient>
+    <linearGradient id="layer" x2="1" y2=".7">
+      <stop stop-color="#44748b"/><stop offset=".46" stop-color="#31536a"/><stop offset="1" stop-color="#193b50"/>
+    </linearGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#95c8d0"/>
+    </pattern>
+    <pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse">
+      <path d="M0 23V0H23" fill="none" stroke="#30637c" stroke-width=".8"/>
+    </pattern>
+    <path id="folder" d="M0 7Q0 0 7 0H37L48-11H111L123 0H235Q242 0 242 7V146Q242 153 235 153H7Q0 153 0 146Z"/>
+    <g id="shelf">
+      <use xlink:href="#folder" transform="translate(0 5)" fill="#153248" stroke="#6397a9"/>
+      <use xlink:href="#folder" fill="url(#layer)" stroke="#9cc4d0"/>
+      <path d="M11 144H230" stroke="#8bb4c5" opacity=".7"/>
+    </g>
+    <path id="contour" d="M-70-20C-64-43-34-51-12-41S16-46 39-37 75-13 68 7 43 20 32 38 7 49-11 41-44 43-61 24-78-1-70-20Z"/>
+  </defs>
+  <rect width="1200" height="288" rx="13" fill="url(#night)"/>
+  <ellipse cx="888" cy="141" rx="312" ry="140" fill="url(#halo)"/>
+  <path d="M616 1H1187Q1199 1 1199 13V275Q1199 287 1187 287H616Z" fill="url(#dots)" opacity=".27"/>
+  <g fill="none" stroke="#86b1ba" stroke-width="1">
+    <path d="M603 190 971 23m-312 247 448-199M655 64l487 160" opacity=".22"/>
+    <path d="M710 24l400 130M740 270l396-178" opacity=".25" stroke-dasharray="3 9"/>
+  </g>
+  <g fill="none" stroke="#daaa82" opacity=".74" transform="rotate(-16 893 144)">
+    <ellipse cx="893" cy="144" rx="234" ry="64" stroke-width="1.15"/>
+    <circle cx="660" cy="138" r="3.2" fill="#f6bf91" stroke="none"/>
+    <circle cx="1103" cy="116" r="3.2" fill="#f6bf91" stroke="none"/>
+  </g>
+  <g transform="matrix(1.03 .32 -.9 .45 855 97)">
+    <use xlink:href="#shelf"/>
+  </g>
+  <g transform="matrix(1.03 .32 -.9 .45 855 75)">
+    <use xlink:href="#shelf"/>
+  </g>
+  <g transform="matrix(1.03 .32 -.9 .45 855 53)">
+    <use xlink:href="#folder" transform="translate(0 4)" fill="#3f7187" stroke="#a4cbd4"/>
+    <use xlink:href="#folder" fill="url(#face)" stroke="#d7f0ec" stroke-width="1.65"/>
+    <rect x="12" y="11" width="217" height="127" rx="2" fill="url(#grid)" stroke="#f0f7e8" opacity=".47"/>
+    <g fill="none" stroke="#25526b" stroke-width="1.55" transform="translate(127 75) rotate(-9)">
+      <use xlink:href="#contour"/><use xlink:href="#contour" transform="scale(.84)"/>
+      <use xlink:href="#contour" transform="scale(.68)"/><use xlink:href="#contour" transform="scale(.52)"/>
+      <use xlink:href="#contour" transform="scale(.36)"/><use xlink:href="#contour" transform="scale(.2)"/>
+    </g>
+    <path d="M20 29v-9h12m176 109h12v-9M22 116h29m-29 5h18" stroke="#edf7ef" fill="none" stroke-width="2"/>
+    <circle cx="128" cy="74" r="5" fill="#f6b381" stroke="#346079" stroke-width="1.75"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <g transform="translate(64 56)">
+      <g transform="rotate(-26 14 0)" fill="none" stroke="#c7e2e2" stroke-width="1.8">
+        <circle cx="14" cy="0" r="8.3"/><ellipse cx="14" cy="0" rx="15" ry="5"/>
+        <circle cx="28" cy="-2" r="2.35" fill="#efb38b" stroke="none"/>
+      </g>
+      <text x="39" y="5.7" fill="#d7e8e7" font-size="16" letter-spacing="2.4" font-weight="700">STEMHUB</text>
+    </g>
+    <text x="58" y="182" font-size="115" font-weight="700" letter-spacing="-5" fill="#f7ede1">B.E.S.T</text>
+    <path d="M64 223h31" stroke="#e8ae83" stroke-width="3"/>
+    <text x="109" y="229" font-size="21" letter-spacing="3" font-weight="600" fill="#c5d9db">PROJECT RESOURCE LIBRARY</text>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="151" height="30" viewBox="0 0 151 30" role="img" aria-labelledby="title">
+  <title id="title">Pages · 在线工作台</title>
+  <rect width="151" height="30" rx="6" fill="#183247"/>
+  <path d="M72 0h73a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H72z" fill="#aad8c5"/>
+  <g transform="translate(9 7)" fill="none" stroke="#a8daca" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="8" cy="8" r="6.3"/>
+    <ellipse cx="8" cy="8" rx="2.8" ry="6.3"/>
+    <path d="M2 6h12M2 10h12"/>
+  </g>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-weight="600">
+    <text x="31" y="19.5" font-size="12" fill="#f1f6f8">Pages</text>
+    <text x="111.5" y="19.5" text-anchor="middle" font-size="13" fill="#123e32">在线工作台</text>
+  </g>
+</svg>

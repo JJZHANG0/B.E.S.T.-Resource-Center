@@ -1,82 +1,115 @@
-# B.E.S.T 项目资料工作台
+<p align="center">
+  <a href="https://jjzhang0.github.io/B.E.S.T.-Resource-Center/"><img src="./docs/readme/cover.svg" width="100%" alt="STEMHUB · B.E.S.T Project Resource Library"></a>
+</p>
 
-工作台收录九个培训项目。康莱德创新挑战赛已接入 18 页 STEMHUB 中文互动演示，其余项目的入口显示资料筹备状态。
+<h1 align="center">B.E.S.T 项目资料工作台</h1>
 
-## 直接演示
+<p align="center">学生可以在这里了解项目、查看作品案例，讲师可以直接打开课件投屏授课。</p>
 
-双击 **dist/index.html** 打开工作台，选择康莱德卡片，输入区分大小写的访问密码即可开始演示。每一页右上角的「工作台」均可返回项目列表。当前标签页内刷新课件会保留访问状态，返回工作台后再次进入需重新验证。未验证的课件页链接会先打开密码框，通过后继续到指定页。
+<p align="center">
+  <a href="https://jjzhang0.github.io/B.E.S.T.-Resource-Center/"><img src="./docs/readme/site.svg" alt="打开在线工作台"></a>
+  <a href="#项目目录"><img src="./docs/readme/projects.svg" alt="浏览全部 9 个项目"></a>
+  <a href="https://jjzhang0.github.io/B.E.S.T.-Resource-Center/#slide-01"><img src="./docs/readme/conrad.svg" alt="进入康莱德 18 页互动演示"></a>
+</p>
 
-复制给另一台电脑时，请带上整个 `dist` 目录。脚本、字体、缩略图、照片和封面动画都保存在本地。桌面演示按 16:9 画幅缩放，手机可在单页内上下阅读，再左右轻扫翻页。
+## 康莱德创新挑战赛
 
-## 接入培训资料
+团队该选哪个赛道，怎样把想法做成产品，又该向评委提交什么？这套 18 页互动课件用学生作品和官方评审标准串起备赛过程。点击下方预览，输入项目访问密码，即可从对应页开始。
 
-九个项目的名称、排序、开放状态和目标课件在 `src/workbench/projects.ts` 中配置。接入新的本地网页课件时，将其完整目录放进 `public/`，把对应项目设为 `status: 'ready'`，并指定 `presentation: { kind: 'url', href: './资料目录/index.html' }`。链接也可以指向已托管的培训资料。设置 `accessDigest` 可启用该项目入口的口令弹窗，值为区分大小写的密码按 UTF-8 编码后的 SHA-256 十六进制摘要。此校验在浏览器内完成，离线课件以普通静态文件分发。
+| [![五大创新赛道的互动选项](./public/assets/previews/06.webp)][tracks] | [![学生团队的产品网站展示](./public/assets/previews/11.webp)][websites] | [![官方评审标准与评分权重](./public/assets/previews/13.webp)][judging] |
+| :---: | :---: | :---: |
+| [第 6 页 · 五大创新赛道][tracks] | [第 11 页 · 产品网站案例][websites] | [第 13 页 · 官方评审标准][judging] |
 
-## 康莱德演示快捷键
+**线下授课**也可以使用完整演示。下载静态包，解压后双击包内的 `index.html`。地球动画、图片和课件都在包内，打开团队原站或赛事官网时需要联网。[下载离线演示 ZIP][offline]
 
-| 操作 | 按键 |
+<details>
+<summary><strong>演示快捷键与讲师备注</strong></summary>
+
+| 操作 | 快捷键 |
 | --- | --- |
-| 向后翻页 | →、空格、PageDown |
-| 向前翻页 | ←、PageUp |
-| 跳转首尾 | Home、End |
-| 进入或退出全屏 | F |
-| 总览 18 页缩略图，点击跳转 | O |
-| 查看本页中文讲师备注 | N |
-| 关闭当前面板或退出全屏 | Esc |
+| 上一页 | <kbd>←</kbd> 或 <kbd>PageUp</kbd> |
+| 下一页 | <kbd>→</kbd>、<kbd>Space</kbd> 或 <kbd>PageDown</kbd> |
+| 首页 / 封底 | <kbd>Home</kbd> / <kbd>End</kbd> |
+| 打开页面总览，选择任一页 | <kbd>O</kbd> |
+| 查看本页讲师备注 | <kbd>N</kbd> |
+| 切换全屏 | <kbd>F</kbd> |
+| 关闭面板或退出全屏 | <kbd>Esc</kbd> |
 
-滚轮的连续滚动按一次翻页处理。键盘焦点位于页内按钮时，空格用于激活按钮。底栏提供常用控制。浏览器地址的 `#slide-17` 可直接定位到第 17 页。备注显示在当前屏幕，投影镜像时观众也能看见。第 16 页的内部检查表在浏览器允许时保存在该设备的本地存储中。
+桌面演示采用 16:9 画幅，也可用滚轮翻页。手机上可上下阅读、左右轻扫翻页。焦点在按钮上时，空格会激活按钮。讲师备注显示在当前屏幕，镜像投影时观众也能看到。
 
-## 开发与构建
+课件直链保留页码。在当前标签页刷新可继续演示，点击右上角「工作台」返回项目列表，再次进入时需重新输入密码。第 16 页的团队评审勾选情况会在浏览器允许时保存在当前设备上。
 
-安装 Node.js 22.12 或更新的 LTS 版本，在项目根目录运行以下命令。
+</details>
+
+## 项目目录
+
+| 方向 | 项目 | 开放情况 |
+| --- | --- | --- |
+| 创新创业 | 康莱德创新挑战赛 | [进入培训演示][conrad] |
+| 商业实践与案例 | BPA 美国商业全能挑战赛<br>BPC 哈佛青年商业案例挑战赛 | 资料筹备中 |
+| 创业与科技挑战 | DC 钻石挑战赛<br>TC 美国青少年科技创新挑战赛 | 资料筹备中 |
+| 学术研究与工程 | CTB 全国青年研究创新论坛<br>PRIME 一对一工程定制科研课题 | 资料筹备中 |
+| 公益传播 | iHOSA 公益传媒研习 | 资料筹备中 |
+| 创客营地 | 创客马拉松寒暑假学术营地 | 资料筹备中 |
+
+## 本地运行
+
+在项目根目录使用 Node.js 22.12 或更高的 LTS 版本安装依赖，启动开发预览。
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
-打开终端显示的本机地址进行编辑预览。生成静态交付包并测试托管效果时运行以下命令。
+打开终端给出的地址即可预览。运行 `npm run build` 会先检查 TypeScript，再生成可离线打开的 `dist/`，并复制资料来源和署名文件。运行 `npm run preview` 可在本机按静态站点方式检查构建结果。
+
+## 维护与发布
+
+<details>
+<summary><strong>接入下一个项目的培训资料</strong></summary>
+
+项目卡片的名称、顺序和开放状态由[项目配置](./src/workbench/projects.ts)管理。将新课件的完整目录放入 `public/`，把对应项目设为 `status: 'ready'`，并将 `presentation` 设为 `{ kind: 'url', href: './资料目录/index.html' }`。已托管的课件也可以直接填写网址。
+
+需要访问密码时，填写 `accessDigest`，其值为密码按 UTF-8 编码后的 SHA-256 十六进制摘要。密码区分大小写。校验在浏览器内完成，公开仓库中的静态课件文件可以直接读取。
+
+</details>
+
+<details>
+<summary><strong>编辑康莱德课件、备注与缩略图</strong></summary>
+
+| 内容 | 编辑位置 |
+| --- | --- |
+| 封面、封底和自转地球 | [首尾页组件](./src/slides/Bookends.tsx) · [地球渲染脚本与贴图](./artwork/earth/) · [本地动画与静帧](./public/assets/earth/) |
+| 第 2–8 页的赛事介绍、赛道与团队 | [页面组件](./src/slides/Challenge.tsx) · [赛道与赛程数据](./src/slides/challengeData.ts) |
+| 第 9–16 页的提交材料、评审和指导计划 | [页面组件](./src/slides/Submission.tsx) · [提交与评审数据](./src/data/submission.ts) · [奖项说明](./src/data/awards.ts) |
+| 第 11 页的团队产品网站 | [案例配置](./src/slides/WebsiteShowcase.tsx) · [网站预览图](./public/assets/showcases/) |
+| 第 17 页的历年累计成果 | [赛季记录与榜单](./src/slides/Achievements.tsx) |
+| 目录、章节和讲师备注 | [页面数据](./src/data/slides.ts) |
+
+新增页面时，先创建页面组件，再在页面数据中插入标题与备注，核对[页面分派](./src/App.tsx)和章节起始页。各页的桌面缩略图使用 480 × 270 的 WebP 文件，按两位页码存放在[缩略图目录](./public/assets/previews/)。调整页面顺序后同步更新缩略图，检查总览跳转、键盘翻页和手机布局。
+
+字体、演示控件及各章版式在[样式目录](./src/styles/)中维护。新增图片时，请一并更新替代文本与[素材来源](./SOURCES.md)。封面的地球每 42 秒自转一周，开启减少动态效果时显示静帧。
+
+</details>
+
+<details>
+<summary><strong>发布到 GitHub Pages 或其他静态主机</strong></summary>
+
+`main` 保存源码和离线包，GitHub Pages 从 `gh-pages` 分支根目录发布。更新课件后，运行 `npm run build`，将源码与新的 `dist/` 一起提交到 `main`，再运行以下命令。
 
 ```sh
-npm run build
-npm run preview
+git push origin main
+git subtree push --prefix=dist origin gh-pages
 ```
 
-构建会进行 TypeScript 检查，并将可直接打开的 HTML、CSS、脚本和媒体输出到 `dist/`。构建命令也会复制 `SOURCES.md`，方便随课件分发摄影署名和资料出处。项目使用相对路径，支持部署在域名子目录。
+Vercel 可使用 Vite 预设、`npm ci` 安装依赖、`npm run build` 构建，并将 `dist` 设为输出目录。Netlify 也可直接上传完整的 `dist/`。[GitHub Pages 发布说明](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) · [Vite 静态部署说明](https://vite.dev/guide/static-deploy.html) · [Vercel 的 Vite 支持](https://vercel.com/docs/frameworks/frontend/vite)
 
-## 编辑内容、图像与演讲备注
+</details>
 
-| 页码 | 正文与交互 |
-| --- | --- |
-| 01、18 | `src/slides/Bookends.tsx` |
-| 02–08 | `src/slides/Challenge.tsx`，题目、赛程和赛道数据在 `src/slides/challengeData.ts` |
-| 09–16 | `src/slides/Submission.tsx`，第 14 页奖项名单与说明在 `src/data/awards.ts`，规则与检查表在 `src/data/submission.ts` |
-| 17 | `src/slides/Achievements.tsx`，按赛季切换查看 STEMHUB 团队成绩 |
+赛事指南、赛历、成绩统计口径，以及照片、地球贴图和字体的署名与许可，见[资料与素材来源](./SOURCES.md)。
 
-- 第 1 页的地球每 42 秒自转一周。球面渲染脚本和三层贴图在 **artwork/earth/**，循环影片与静帧在 **public/assets/earth/**。浏览器设置为减少动态效果时使用静帧。
-- 第 11 页的网站案例在 `src/slides/WebsiteShowcase.tsx` 中配置，预览图保存在 `public/assets/showcases/`。选择任一团队可查看项目并打开对应原站。
-- 在 **src/data/slides.ts** 修改目录标题、中文备注、章节名与各章起始页。
-- 在 **src/styles/** 中修改同名章节样式。`base.css` 管理字体、演示控制和响应布局，`bookends.css` 管理封面和结尾。
-- 将新图片放入 **public/assets/images/**，在对应页面使用 `./assets/images/文件名`，同步修改替代文本、图注与 `SOURCES.md`。
-- **public/assets/previews/** 保存每页实际浏览器画面的 16:9 缩略图，以两位页码命名。更新版式后，在桌面端关闭备注和总览，截取该页完整画面，缩为 480 × 270 的 WebP，替换对应文件再构建。
-
-## 添加页面
-
-1. 在对应章节文件中创建独立的 React 页面组件，把它插入该章节的页面列表。最后一页仍由 Finale 渲染。
-2. 在 `src/data/slides.ts` 的同一位置插入英文标题、中文标题和备注。调整后续章节的起始页。
-3. 核对 `src/App.tsx` 中 Slide 的分派区间，以及各章节组件将页码换算为数组下标的起点。若新增沉浸式页面，同步调整深色界面条件。
-4. 给新页面添加缩略图，顺移后续缩略图编号，运行构建。依次检查总览跳转、页码、键盘翻页和手机布局。总页数、进度条与备注面板由页面数据生成。
-
-## 部署
-
-- **GitHub Pages** 使用 `gh-pages` 分支的根目录提供静态文件。[打开项目工作台](https://jjzhang0.github.io/B.E.S.T.-Resource-Center/)
-
-更新课件后运行 `npm run build`，将源码与新的 `dist/` 一起提交并推送到 `main`，再运行 `git subtree push --prefix=dist origin gh-pages` 发布这次构建。
-- **Vercel**：导入此项目仓库，框架选 Vite，安装命令使用 `npm ci`，构建命令使用 `npm run build`，输出目录填 `dist`。
-- **Netlify**：直接上传完整 `dist/` 目录，或连接仓库，使用相同的构建命令与输出目录。
-
-部署配置可对照官方说明。[GitHub Pages 发布来源](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) · [Vercel 的 Vite 支持](https://vercel.com/docs/frameworks/frontend/vite) · [Vite 静态部署](https://vite.dev/guide/static-deploy.html)
-
-## 资料与验证
-
-赛事指南、官方日历、历史成绩的资料范围、摄影署名及许可均记录在 **SOURCES.md**。构建版已在桌面 Chrome 中按文件方式断网测试，覆盖 1920×1080、1600×900、1440×900、1366×768、1280×720、1024×768 及 390×844 的手机视口。真实设备的浏览器全屏能力取决于平台。
+[conrad]: https://jjzhang0.github.io/B.E.S.T.-Resource-Center/#slide-01
+[tracks]: https://jjzhang0.github.io/B.E.S.T.-Resource-Center/#slide-06
+[websites]: https://jjzhang0.github.io/B.E.S.T.-Resource-Center/#slide-11
+[judging]: https://jjzhang0.github.io/B.E.S.T.-Resource-Center/#slide-13
+[offline]: https://github.com/JJZHANG0/B.E.S.T.-Resource-Center/archive/refs/heads/gh-pages.zip
