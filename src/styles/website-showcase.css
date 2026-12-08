@@ -1,0 +1,44 @@
+.ws-gallery .su-heading{margin-bottom:32px}
+.ws-columns{display:grid;grid-template-columns:minmax(0,.36fr) minmax(0,1fr);gap:44px;align-items:start}
+.ws-index-title{font-size:20px;color:var(--su-ink);font-weight:650;padding:3px 0 13px;border-bottom:2px solid var(--su-ink)}
+.ws-index-list{display:grid;padding:0;list-style:none}
+.ws-index-list li{min-width:0;border-bottom:1px solid var(--su-line)}
+.ws-index button{display:grid;grid-template-columns:28px minmax(0,1fr) 10px;align-items:center;gap:12px;width:100%;height:100%;min-height:70px;padding:9px 12px;line-height:1.35}
+.ws-index button[aria-pressed=true]{box-shadow:inset 3px 0 var(--su-blue);background:#eaf2f4}
+.ws-index-number{align-self:start;margin-top:3px;color:var(--su-blue);font-size:17px;font-weight:650;font-variant-numeric:tabular-nums}
+.ws-index-text{min-width:0;overflow-wrap:anywhere}
+.ws-index-text strong{display:block;font-size:21px;letter-spacing:-.025em;font-weight:620}
+.ws-index-text small{display:block;margin-top:3px;font-size:14px;color:var(--su-muted)}
+.ws-index-arrow{visibility:hidden;font-size:24px;line-height:1;color:var(--su-blue)}
+.ws-index button[aria-pressed=true] .ws-index-arrow{visibility:visible}
+.ws-browser{overflow:hidden;border:1px solid #c3d0d5;border-radius:10px;background:#f2f5f5}
+.ws-browser-bar{display:flex;align-items:center;gap:16px;min-height:48px;padding:0 18px;border-bottom:1px solid #cdd7db;background:#f4f6f7}
+.ws-browser-dots{display:flex;gap:5px}
+.ws-browser-dots i{width:7px;height:7px;background:#aebbc0;border-radius:50%}
+.ws-address{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--su-muted);font-size:14px}
+.ws-open,.su-slide button.ws-preview-toggle{color:var(--su-blue);font-size:16px;font-weight:600;white-space:nowrap;text-decoration:none}
+.ws-open{display:inline-flex;align-items:center;gap:4px;min-height:44px}
+.ws-open svg{width:16px;height:16px}
+.ws-viewport{width:100%;height:448px;position:relative}
+.ws-viewport iframe,.ws-placeholder{width:100%;height:100%;display:block;border:0}
+.ws-placeholder{display:grid;place-items:center;padding:28px;text-align:center;background:#f3f6f6;position:relative}
+.ws-screenshot{height:100%;overflow-y:auto;overscroll-behavior:contain;background:#e5eaec}
+.ws-screenshot picture,.ws-screenshot img{display:block;width:100%;height:auto}
+.ws-screenshot:focus-visible{outline:3px solid var(--su-blue);outline-offset:-3px}
+.ws-placeholder p,.ws-caption p{font-size:18px;line-height:1.55;color:var(--su-muted)}
+.ws-caption{min-height:54px;padding:14px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.su-slide button.ws-preview-toggle{background:var(--su-ink);color:white;padding:5px 12px;border-radius:3px;line-height:1.4;flex-shrink:0}
+.ws-open:focus-visible{outline:3px solid var(--su-blue);outline-offset:2px}
+@media(hover:hover){.ws-index button:hover{background:#eff4f6}.ws-open:hover,.ws-preview-toggle:hover{text-decoration:underline}}
+@media(prefers-reduced-motion:no-preference){.ws-browser{animation:su-enter .45s ease-out backwards}}
+@media(max-width:700px){
+  .ws-gallery .su-heading{margin-bottom:19px}.ws-columns{display:flex;flex-direction:column;gap:16px}.ws-index,.ws-showcase{width:100%;min-width:0}
+  .ws-index-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px}
+  .ws-index-title{font-size:15px;padding:0 0 7px}
+  .ws-index button{grid-template-columns:18px minmax(0,1fr);align-items:start;gap:5px;min-height:54px;padding:8px 6px}
+  .ws-index-number{margin-top:1px;font-size:12px}.ws-index-text strong{font-size:15px}.ws-index-text small{font-size:12px;margin-top:2px}.ws-index-arrow{display:none}
+  .ws-browser{border-radius:6px}.ws-browser-bar{gap:9px;padding:0 9px;min-height:39px}.ws-browser-dots{gap:3px}.ws-browser-dots i{width:4px;height:4px}
+  .ws-address{font-size:12px}.ws-open,.su-slide button.ws-preview-toggle{font-size:13px;min-height:32px}.ws-open{min-height:42px}.su-slide button.ws-preview-toggle{padding:5px 9px}.ws-open svg{width:13px;height:13px}
+  .ws-viewport{height:350px}.ws-caption{gap:10px;align-items:flex-start;padding:7px 0}.ws-caption p{font-size:14px;line-height:1.6;padding-top:9px}
+  .ws-placeholder{padding:16px}.ws-placeholder p{font-size:14px}
+}

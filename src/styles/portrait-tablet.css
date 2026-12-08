@@ -1,0 +1,51 @@
+.deck.tablet-reading { --bar-height: 60px; --bar-pad: 28px; }
+.tablet-reading .tool-button { width: 44px; height: 44px; }
+.tablet-reading .stage-frame,
+.tablet-reading .stage-canvas { width: 100%; height: 100%; min-height: 0; }
+.tablet-reading .stage-canvas {
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y pinch-zoom;
+}
+.tablet-reading .stage-canvas:focus-visible { outline-offset: -3px; }
+.tablet-reading .page-content,
+.tablet-reading .su-slide { height: auto; min-height: 100%; }
+.tablet-reading .su-slide { padding: 28px clamp(26px, 4vw, 42px) 36px; }
+.tablet-reading .su-eyebrow { font-size: 13px; }
+.tablet-reading .su-heading h2 { margin-top: 9px; font-size: clamp(37px, 5.2vw, 48px); }
+.tablet-reading .su-heading p { margin-top: 11px; font-size: 18px; }
+
+.tablet-reading .su-training .su-mentors {
+  grid-template-columns: minmax(0, 1fr) 18px 104px 18px minmax(0, 1fr);
+}
+.tablet-reading .su-training .su-team { width: 104px; }
+.tablet-reading .su-training .su-team strong { font-size: 16px; }
+.tablet-reading .su-training .su-team small { line-height: 1.1; letter-spacing: .04em; }
+.tablet-reading .su-training .su-mentors article {
+  grid-template-columns: 26px minmax(0, 1fr);
+  column-gap: 9px;
+  padding: 12px;
+}
+.tablet-reading .su-training .su-mentors article > svg { width: 26px; height: 26px; }
+.tablet-reading .su-training .su-mentors article h3 { font-size: 23px; }
+.tablet-reading .su-training .su-mentors article p { font-size: 16px; }
+.tablet-reading .su-support > div { padding-inline: 10px; }
+.tablet-reading .su-support > div:first-child { padding-left: 0; }
+.tablet-reading .su-training-plan-head { flex-wrap: wrap; gap: 3px 16px; }
+.tablet-reading .su-training-plan-head h3 { font-size: 26px; }
+.tablet-reading .su-training-calendars { grid-template-columns: 1fr; gap: 10px; }
+.tablet-reading .su-training-calendars table { font-size: 17px; }
+.tablet-reading .su-training-calendars :is(th, td) { padding-block: 7px; }
+
+.tablet-reading .su-quality .su-review { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 18px; }
+.tablet-reading .su-gates button {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 10px;
+}
+.tablet-reading .su-gates b { font-size: 18px; }
+.tablet-reading .su-quality .su-gate-content { padding: 18px; }
+.tablet-reading .su-gate-content h3 { font-size: 26px; }
+.tablet-reading .su-quality .su-checks b { font-size: 19px; }
+.tablet-reading .su-quality .su-checks label > span > span { font-size: 17px; }

@@ -1,0 +1,145 @@
+.project-dialog {
+  width: min(440px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.64);
+  border-radius: 24px;
+  color: #14283b;
+  background: #fffcf7;
+  box-shadow: 0 30px 90px #03101b4d, 0 4px 16px #03101b2b;
+}
+.project-dialog::backdrop {
+  background-color: #0816269e;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+.project-dialog-panel { width: 100%; }
+.project-dialog-header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 28px 62px 26px 32px;
+  color: #fff;
+  background: linear-gradient(112deg, #112839 18%, #234a60);
+}
+.project-dialog-orbits {
+  position: absolute;
+  z-index: -1;
+  right: -28px;
+  bottom: -32px;
+  height: 150px;
+  color: #a5c9d84e;
+}
+.project-dialog-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #e6eef0;
+  font-size: 13px;
+  letter-spacing: .08em;
+  line-height: 1.5;
+}
+.project-dialog-eyebrow span { width: 18px; height: 2px; background: #ffa577; }
+.project-dialog-header h2 {
+  font: 620 clamp(24px, 4.2vw, 31px)/1.29 var(--display);
+  letter-spacing: -.035em;
+  margin: 11px 0 0;
+  overflow-wrap: anywhere;
+}
+.project-dialog-close {
+  position: absolute;
+  inset: 13px 13px auto auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #ecf3f7;
+}
+.project-dialog-close:hover { background: #ffffff19; }
+.project-dialog-close svg { width: 19px; }
+.project-dialog-body { padding: 25px 32px 29px; }
+.project-dialog-body > p { color: #475a67; font-size: 15px; margin: 0; line-height: 1.65; }
+.project-dialog-field { margin-top: 19px; }
+.project-dialog-field label { display: block; margin-bottom: 8px; font-size: 15px; font-weight: 600; }
+.project-dialog-input {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #879aa3;
+  border-radius: 9px;
+}
+.project-dialog-input:focus-within { border-color: #23678c; box-shadow: 0 0 0 3px #2e72901f; }
+.project-dialog-input.invalid { border-color: #ac3c2b; }
+.project-dialog-input input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 9px 12px;
+  border: none;
+  border-radius: inherit;
+  font: 500 18px/1.4 var(--display);
+  letter-spacing: .07em;
+  color: #162d40;
+  background: transparent;
+}
+.project-dialog-input input:focus { outline: none; }
+.project-dialog-input button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #526879;
+}
+.project-dialog-input button:hover { color: #183f56; background: #eaf1f4; }
+.project-dialog-input button:focus-visible { outline-offset: -3px; }
+.project-dialog-input button svg { width: 21px; }
+.project-dialog-error { margin: 0; font-size: 14px; line-height: 1.4; color: #a03323; }
+.project-dialog-error:not(:empty) { margin-top: 7px; }
+.project-dialog-action {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  margin-top: 20px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 9px;
+  background: #17394c;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+}
+.project-dialog-action:hover { background: #24576c; }
+.project-dialog-action svg { width: 19px; color: #ffb68d; }
+@media (max-width: 420px) {
+  .project-dialog-header { padding: 24px 52px 23px 22px; }
+  .project-dialog-body { padding: 20px 22px 24px; }
+  .project-dialog-close { inset: 9px 8px auto auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-dialog[open] {
+    transform-origin: 50% 67%;
+    animation: project-dialog-bubble .38s both;
+  }
+  .project-dialog[open]::backdrop { animation: project-dialog-dim .2s ease-out both; }
+  @keyframes project-dialog-bubble {
+    0% { opacity: 0; transform: translateY(14px) scale(.87); animation-timing-function: cubic-bezier(.14,.7,.27,1); }
+    70% { opacity: 1; transform: translateY(-2px) scale(1.014); animation-timing-function: ease-out; }
+    100% { opacity: 1; transform: none; }
+  }
+  @keyframes project-dialog-dim { from { opacity: 0; } to { opacity: 1; } }
+}

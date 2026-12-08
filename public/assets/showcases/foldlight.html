@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foldlight 折光 · 折臂台灯概念设计</title>
+<style>
+:root{font-family:'Helvetica Neue','PingFang SC','Microsoft YaHei',Arial,sans-serif;color:#302f29;background:#ece9df;--accent:#a45130;--rule:#c8c4b8}*{box-sizing:border-box}body{margin:0}main{max-width:1140px;margin:auto;padding:0 clamp(16px,3.6vw,48px) 14px}header{height:52px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule)}.brand{display:flex;align-items:center;gap:8px;font-weight:680;letter-spacing:.03em;font-size:18px}.brand svg{width:20px;height:21px}.nav{display:flex;gap:12px;height:100%}button{font:inherit;background:none;border:0;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid #a14b21;outline-offset:3px}.nav button{position:relative;font-size:13px;padding:0 3px}.nav button[aria-pressed=true]:after{content:'';height:2px;position:absolute;bottom:7px;left:2px;right:2px;background:var(--accent)}.hero{min-height:239px;display:grid;grid-template-columns:.84fr 1.16fr;gap:18px;align-items:center}.copy{position:relative;z-index:1;padding:15px 0}.category{display:block;font-size:10px;font-weight:700;letter-spacing:.16em;color:#865337}h1{font-family:Georgia,'Songti SC',serif;font-size:clamp(32px,5.8vw,72px);font-weight:500;line-height:.98;letter-spacing:-.06em;margin:12px 0 10px}.copy p{font-size:clamp(14px,1.45vw,19px);line-height:1.6;color:#555348;margin:0;max-width:24em}.scene{position:relative}.lamp{display:block;width:100%;height:clamp(179px,25vw,247px);overflow:visible}#upper{transform-origin:156px 152px;transition:transform .42s ease}#details{opacity:0;transition:opacity .3s}body[data-view=detail] #details{opacity:1}.settings{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--rule);padding:10px 0}.settings>strong{font-size:14px}.angles{display:flex;gap:3px}.angles button{min-width:46px;height:37px;font-size:15px;border-radius:2px}.angles button[aria-pressed=true]{background:#3d4138;color:#fff}.angles button:hover:not([aria-pressed=true]),.nav button:hover{color:var(--accent)}.demo-tag{font-size:10px;color:#67665e;letter-spacing:.06em}.footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+@media(min-width:1000px) and (min-height:550px){.hero{min-height:400px}.lamp{height:350px}header{height:68px}.settings{padding:16px 0}.angles button{height:43px}.demo-tag{font-size:12px}}
+@media(max-width:520px){main{padding:0 13px 8px}header{height:41px}.brand{font-size:15px}.nav{gap:4px}.nav button{min-width:42px;font-size:12px}.hero{display:block;min-height:0}.copy{padding:13px 0 0}.category{font-size:9px}h1{font-size:33px;line-height:1.1;margin:4px 0}.copy p{font-size:12px;line-height:1.55}.lamp{height:145px}.settings{padding:3px 0}.angles button{min-width:42px;height:42px}.settings>strong{font-size:12px}.demo-tag{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-view="overview"><main>
+<header><div class="brand"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#a45130" d="M0 17L8 2h6L7 17zM10 17l5-9h5l-5 9z"/></svg>Foldlight</div><nav class="nav" aria-label="产品介绍"><button type="button" data-view="overview" aria-pressed="true">概览</button><button type="button" data-view="detail" aria-pressed="false">结构</button></nav></header>
+<div class="hero"><section class="copy" aria-live="polite"><span class="category">ADJUSTABLE DESK LAMP</span><h1 id="headline">Foldlight 01</h1><p id="description">折臂台灯。转动上段灯臂，调整桌面的照明位置。</p></section>
+<div class="scene"><svg class="lamp" viewBox="0 0 440 285" role="img" aria-labelledby="lamp-title"><title id="lamp-title">可调角度的橙色折臂台灯概念模型</title><defs>
+<linearGradient id="aluminum" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f0d5a6"/><stop offset=".14" stop-color="#dc9361"/><stop offset=".58" stop-color="#a85430"/><stop offset="1" stop-color="#6d3b27"/></linearGradient>
+<linearGradient id="shade" x1="0%" y1="5%" x2="95%" y2="80%"><stop stop-color="#f7c49a"/><stop offset=".45" stop-color="#d77d49"/><stop offset="1" stop-color="#88472d"/></linearGradient>
+<linearGradient id="base" x2="0%" y2="100%"><stop stop-color="#66685a"/><stop offset="1" stop-color="#30332c"/></linearGradient>
+<radialGradient id="table"><stop stop-color="#7e7969" stop-opacity=".36"/><stop offset="1" stop-color="#7e7969" stop-opacity="0"/></radialGradient>
+</defs><ellipse cx="239" cy="252" rx="137" ry="21" fill="url(#table)"/><path d="M139 237c0-8 32-16 75-16s77 8 77 16v5c-4 20-145 21-152 0z" fill="url(#base)"/><ellipse cx="215" cy="237" rx="76" ry="15" fill="#626558"/><ellipse cx="215" cy="235" rx="63" ry="10" fill="#727465" opacity=".55"/>
+<path d="M209 231l-61-74 13-11 62 78z" fill="url(#aluminum)"/><path d="M209 227l-58-71" fill="none" stroke="#efbc89" stroke-width="2"/><rect x="204" y="226" width="25" height="10" rx="3" fill="#404438"/>
+<g id="upper"><path d="M152 145L241 55l11 11-89 91z" fill="url(#aluminum)"/><path d="M154 147l88-89" stroke="#f4c69c" stroke-width="2"/>
+<g transform="rotate(-12 248 62)"><path d="M231 56q2-13 19-14l21 2q9 1 17 9l15 17q2 4-5 5l-78-1q-5-1-3-5z" fill="url(#shade)"/><ellipse cx="259" cy="72" rx="43" ry="6" fill="#8e5738"/><ellipse cx="259" cy="72" rx="38" ry="3.5" fill="#f8eaca"/></g></g>
+<circle cx="156" cy="152" r="13" fill="#743f2b"/><circle cx="155" cy="151" r="10.5" fill="#db9c6a"/><circle cx="155" cy="151" r="5.5" fill="#655749"/>
+<g id="details" font-family="Arial, sans-serif" font-size="12" fill="#485046"><path d="M145 150h-36l-12-14H65M231 228h76l15-17h29" stroke="#838879" fill="none"/><text x="55" y="130">转轴</text><text x="324" y="205">底座</text></g></svg></div></div>
+<div class="settings"><strong>灯臂夹角</strong><div class="angles" aria-label="调整灯臂角度"><button data-angle="75" aria-pressed="false">75°</button><button data-angle="90" aria-pressed="true">90°</button><button data-angle="105" aria-pressed="false">105°</button></div></div>
+<div class="footer"><span class="demo-tag">STEMHUB 原创 · 本地交互示例</span></div>
+</main><script>
+const notes = {
+  overview: ['Foldlight 01','折臂台灯。转动上段灯臂，调整桌面的照明位置。'],
+  detail: ['转轴与底座','转轴连接两段灯臂，底座支撑整灯。改变夹角，观察灯罩的位置。']
+};
+for (const button of document.querySelectorAll('.nav button')) {
+  button.addEventListener('click', () => {
+    const view = button.dataset.view;
+    document.body.dataset.view = view;
+    document.getElementById('headline').textContent = notes[view][0];
+    document.getElementById('description').textContent = notes[view][1];
+    for (const tab of document.querySelectorAll('.nav button')) tab.setAttribute('aria-pressed',String(tab===button));
+  });
+}
+for (const button of document.querySelectorAll('.angles button')) {
+  button.addEventListener('click', () => {
+    const angle = Number(button.dataset.angle);
+    document.getElementById('upper').style.transform = 'rotate('+(90-angle)+'deg)';
+    document.getElementById('lamp-title').textContent = '灯臂夹角为 '+angle+' 度的折臂台灯概念模型';
+    for (const control of document.querySelectorAll('.angles button')) control.setAttribute('aria-pressed',String(control===button));
+  });
+}
+window.addEventListener('keydown', event => {
+  if (event.key==='Escape' && window.parent!==window) window.parent.postMessage('foldlight:return-to-presentation','*');
+});
+</script></body></html>
