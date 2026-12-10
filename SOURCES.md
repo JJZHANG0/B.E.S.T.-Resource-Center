@@ -59,3 +59,13 @@
 两张表列明金奖 2 项、铜奖 3 项、最佳演说奖 2 项、最佳创新奖 1 项。铜奖包括 2023–2024 的 ROBOCOVER 及 2024–2025 的两项未署队名记录。最佳演说奖分别由 China–Walle 和 ECO–Knight 获得。STEMHUB 确认 3 个冠军对应 2025–2026 中国初赛航空航天、营养健康和水资源三个赛道第一。累计银奖约 5 项，具体赛季和队名尚待补录。
 
 各季有记录的入围队伍分别至少为 1、1、4、3、14 支，跨赛季相加得至少 23 队次。各季采用记录中的入围阶段。2025–2026 的两项 14 支分别对应中国站决选（Finalists）和全球站入围（Conrad Innovators），两份名单可能重合，因此累计下限只计一次 14。全部参赛队伍总数尚待统计。
+
+## Technovation Challenge · 2026–2027 赛季
+
+TC 课程采用 STEMHUB 提供的《2026–2027 TC 美国青少年科技创新挑战》项目书与其中指定的六色视觉方案。封面金属火焰由项目原创，渲染脚本见 [flame.py](./artwork/tc/flame.py)。网页采用四秒循环的透明动画，PowerPoint 内嵌同一火焰影片。作品开发、视频分镜、课程安排和师资方向等 14 幅教学示意图由项目绘制。
+
+- 组织沿革和 160 多个国家、50 万名参与者、约 2.5 万项原型采用主办方历年项目口径。2025 赛季有来自 120 个国家的 3.3 万名女生注册，1.1 万名学生组队开发了 3,200 个方案。Google 于 2017 年承办全球峰会，安永员工以导师和评委身份参与项目。[组织沿革](https://www.technovation.org/about) · [历年影响与 2025 赛季报告](https://www.technovation.org/impact) · [合作机构记录](https://www.technovation.org/partner)
+- 组别、参赛资格、赛季日期、诚信要求与通道安排以 2027 赛季官方规则为据。北京时间按 UTC+8 换算。[赛历与荣誉守则](https://technovationchallenge.org/competition/) · [学生资格](https://iridescentsupport.zendesk.com/hc/en-us/articles/115002714613-Eligibility-for-participation-students)
+- 项目视频、源码、英文书面材料、分组评分表与教育津贴以本季官方提交与奖项页为据。[作品提交指南](https://technovationchallenge.org/submission-guidelines/) · [奖项设置](https://technovationchallenge.org/award-structure/)
+- 评委席、学生路演、原型演示和全球峰会合影取自 Technovation 的 2025 评委手册。照片截取自原文的独立配图，年份指手册版本。[官方评委手册](https://technovationchallenge.org/wp-content/uploads/2025/04/Technovation_Judge-Team-Building_Handbook-2025-April.pdf)
+- 两种开班月份、课时和师资履历由 STEMHUB 提供。项目书中未列明各课的具体日期，五个招募课题的名称及 Ms. Z 的简介也待项目方补充。

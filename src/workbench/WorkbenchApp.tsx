@@ -1,4 +1,6 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
+import { TCDeck } from '../tc/TCDeck'
+import { tcTitles } from '../tc/shared'
 import ConradDeck from '../App'
 import { pad, slides } from '../data/slides'
 import { Workbench } from './Workbench'
@@ -47,10 +49,12 @@ function rememberAccess(granted: boolean) {
 export function WorkbenchApp() {
   const hash = useSyncExternalStore(subscribeToLocation, getHash)
   const page = slideNumber(hash)
-  const onWorkbench = page === null
+  const tcMatch = /^#tc-(\d+)$/.exec(hash)
+  const tcPage = tcMatch ? Math.min(tcTitles.length,Math.max(1,Number(tcMatch[1]))) : null
+  const onWorkbench = page === null && tcPage === null
   const [granted, setGranted] = useState(readAccess)
   const [selectedProject, setSelectedProject] = useState<TrainingProject | null>(null)
-  const lockedLink = !onWorkbench && Boolean(conradProject.accessDigest) && !granted
+  const lockedLink = page !== null && Boolean(conradProject.accessDigest) && !granted
 
   useEffect(() => {
     if (onWorkbench) {
@@ -88,6 +92,7 @@ export function WorkbenchApp() {
     if (lockedLink) window.location.replace('#workbench')
   }
 
+  if (tcPage !== null) return <TCDeck page={tcPage}/>
   if (page !== null && !lockedLink) return <ConradDeck page={page} go={goToSlide}/>
   const dialogProject = lockedLink ? conradProject : selectedProject
   return <>

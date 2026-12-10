@@ -12,6 +12,10 @@
   <a href="https://jjzhang0.github.io/B.E.S.T.-Resource-Center/#slide-01"><img src="./docs/readme/conrad.svg" alt="进入康莱德 18 页互动演示"></a>
 </p>
 
+## TC 美国青少年科技创新挑战赛
+
+2026–2027 赛季课件从真实社区问题出发，介绍三个年龄组、两条参赛通道、官方时间线、技术作品与英文提交材料，再进入 STEMHUB 的 28 小时指导计划和师资目录。16 页互动课件配有赛事现场照片、作品示意和可切换的课堂练习。29 页 PowerPoint 版将分组选项和师资资料分别展开，适合离线投影。[打开互动课件][tc] · [下载 TC 培训 PowerPoint](./public/assets/tc/Technovation-2026-2027.pptx)
+
 ## 康莱德创新挑战赛
 
 团队该选哪个赛道，怎样把想法做成产品，又该向评委提交什么？这套 18 页互动课件用学生作品和官方评审标准串起备赛过程。点击下方预览，输入项目访问密码，即可从对应页开始。
@@ -47,7 +51,8 @@
 | --- | --- | --- |
 | 创新创业 | 康莱德创新挑战赛 | [进入培训演示][conrad] |
 | 商业实践与案例 | BPA 美国商业全能挑战赛<br>BPC 哈佛青年商业案例挑战赛 | 资料筹备中 |
-| 创业与科技挑战 | DC 钻石挑战赛<br>TC 美国青少年科技创新挑战赛 | 资料筹备中 |
+| 科技创新 | TC 美国青少年科技创新挑战赛 | [进入培训演示][tc] |
+| 创业挑战 | DC 钻石挑战赛 | 资料筹备中 |
 | 学术研究与工程 | CTB 全国青年研究创新论坛<br>PRIME 一对一工程定制科研课题 | 资料筹备中 |
 | 公益传播 | iHOSA 公益传媒研习 | 资料筹备中 |
 | 创客营地 | 创客马拉松寒暑假学术营地 | 资料筹备中 |
@@ -108,6 +113,7 @@ Vercel 可使用 Vite 预设、`npm ci` 安装依赖、`npm run build` 构建，
 
 赛事指南、赛历、成绩统计口径，以及照片、地球贴图和字体的署名与许可，见[资料与素材来源](./SOURCES.md)。
 
+[tc]: https://jjzhang0.github.io/B.E.S.T.-Resource-Center/#tc-01
 [conrad]: https://jjzhang0.github.io/B.E.S.T.-Resource-Center/#slide-01
 [tracks]: https://jjzhang0.github.io/B.E.S.T.-Resource-Center/#slide-06
 [websites]: https://jjzhang0.github.io/B.E.S.T.-Resource-Center/#slide-11

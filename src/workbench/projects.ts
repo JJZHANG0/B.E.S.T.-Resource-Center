@@ -26,7 +26,7 @@ export const trainingProjects: TrainingProject[] = [
   { id: 'dc', title: 'DC 钻石挑战赛', code: 'DC', category: '创新创业', status: 'upcoming' },
   { id: 'ctb', title: 'CTB 全国青年研究创新论坛', code: 'CTB', category: '学术研究', status: 'upcoming' },
   { id: 'ihosa', title: 'iHOSA 公益传媒研习', code: 'iHOSA', category: '公益传播', status: 'upcoming' },
-  { id: 'tc', title: 'TC 美国青少年科技创新挑战赛', code: 'TC', category: '科技创新', status: 'upcoming' },
+  { id: 'tc', title: 'TC 美国青少年科技创新挑战赛', code: 'TC', category: '科技创新', status: 'ready', presentation: { kind: 'url', href: '#tc-01' } },
   { id: 'prime', title: 'PRIME 一对一工程定制科研课题', code: 'PRIME', category: '工程科研', status: 'upcoming' },
   { id: 'maker', title: '创客马拉松寒暑假学术营地', code: 'MAKER', category: '创客营地', status: 'upcoming' },
 ]
