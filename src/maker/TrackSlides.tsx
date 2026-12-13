@@ -23,7 +23,7 @@ function ChapterCover({ track, index }: { track: MakerTrack; index: number }) {
         <div><dt>线下营地</dt><dd>{track.site}</dd></div>
       </dl>
     </div>
-    <figure className="mkt-cover-image">
+    <figure className="mkt-cover-image" data-track={track.id}>
       <img src={makerImage(track.id)} alt={track.imageAlt} />
       <figcaption><span>{track.fields.join(' / ')}</span><b>概念图</b></figcaption>
     </figure>

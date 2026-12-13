@@ -29,7 +29,7 @@ function Cover() {
       <div className="mke-cover-locations"><b>湖州 × 深圳</b><span>1 月 26 日开营 · 面向 8–12 年级</span></div>
     </div>
     <figure className="mke-poster">
-      <img src={makerImage('hero')} alt="女生在笔记本电脑上输入代码，男生指向屏幕，两人面前摆着小车原型"/>
+      <img src={makerImage('hero')} alt="两名学生在笔记本电脑前协作，桌上摆着银灰色四足机器人"/>
       <figcaption>AI 生成场景示意</figcaption>
     </figure>
   </section>
@@ -38,8 +38,9 @@ function Cover() {
 const phases = [
   {
     title: 'SRTP', term: 'Student Research Training Program', heading: '大学生科研训练计划',
-    body: '浙江大学的 SRTP 采用立项、中期检查和结题答辩组织学生研究。本营借鉴这一方法，要求学员提出可检验的问题，记录实验条件，并用数据说明设计取舍。',
-    label: '研究证据', record: '研究计划 · 实验日志 · 结题报告', photo: 'arm-practice', alt: '桌面机械臂正在夹取黄色方块',
+    source: 'https://ugrs.zju.edu.cn/2009/1112/c28228a1157386/page.htm',
+    body: 'SRTP 是浙江大学面向本科生的科研训练计划。学生在导师指导下界定问题、拟定方案，经立项评审、中期检查与结题答辩完成研究。本营借鉴这一方法，在传感器实验中固定输入、重复采样，将均值与参考值比较以估计偏差，用标准差描述重复性。',
+    label: '研究证据', record: '实验方案 · 原始测量记录 · 误差分析', photo: 'srtp-lab', alt: '一名研究人员用探头测量传感器电路，另一名记录读数，示波器显示信号波形',
   },
   {
     title: 'PBL', term: 'Project Based Learning', heading: '项目式学习',
@@ -76,7 +77,7 @@ function Method() {
           {phases.map(({ title }, i) => <button type="button" key={title} aria-pressed={selection === i} onClick={() => select(i)}>{title}</button>)}
         </div>
         <article key={phase.title} className="mke-phase-content" aria-live="polite">
-          <small lang="en">{phase.term}</small>
+          <small><span lang="en">{phase.term}</span>{phase.source && <a className="mke-method-source" href={phase.source} target="_blank" rel="noreferrer">浙江大学本科生院 ↗</a>}</small>
           <h2>{phase.heading}</h2><p>{phase.body}</p>
           <div className="mke-written"><b>{phase.label}</b><span>{phase.record}</span></div>
         </article>
@@ -99,9 +100,9 @@ function Directory() {
     <div className="mke-dir-head"><div><p className="mke-eyebrow"><i/>PROGRAM INDEX</p><h1 className="mke-title" id="mke-directory-title">六大工程主题</h1></div><a className="mke-text-link" href="#maker-16">按营期查看 <Arrow/></a></div>
     <div className="mke-dir-body">
       <nav className="mke-track-list" aria-label="直接进入主题章节">
-        {tracks.map((item, i) => <a key={item.id} className={current === i ? 'is-shown' : ''} href={chapterHref(i)} onFocus={() => choose(i)} onMouseEnter={() => choose(i)}>
+        {tracks.map((item, i) => <a key={item.id} title={item.title} className={current === i ? 'is-shown' : ''} href={chapterHref(i)} onFocus={() => choose(i)} onMouseEnter={() => choose(i)}>
           <span className="mke-idx">{item.number}</span>
-          <span className="mke-list-copy"><strong>{item.short}</strong><small><b className="mke-level">难度 · {item.difficulty}</b>{item.fields.slice(0, 2).join(' / ')}</small></span>
+          <span className="mke-list-copy"><strong>{item.directoryName}</strong><small><b className="mke-level">难度 · {item.difficulty}</b>{item.directoryFocus ?? item.fields.slice(0, 2).join(' / ')}</small></span>
           {item.priority && <span className="mke-recruiting">重点招募</span>}<Arrow/>
         </a>)}
       </nav>

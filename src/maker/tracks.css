@@ -97,6 +97,7 @@
   display: block;
   object-fit: cover;
 }
+.mkt-cover-image[data-track="fullstack"] img {object-position:left center}
 .mkt-cover-image figcaption {
   display: flex;
   align-items: center;

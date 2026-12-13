@@ -7,6 +7,8 @@ export type MakerTrack = {
   difficulty: '入门拓展' | '综合进阶' | '进阶挑战'
   title: string
   short: string
+  directoryName: string
+  directoryFocus?: string
   coverLines: [string, string]
   motto: string
   date: string
@@ -39,12 +41,14 @@ export const tracks: MakerTrack[] = [
     difficulty: '入门拓展',
     title: 'AI 原生全栈系统开发者挑战',
     short: 'AI 原生全栈',
+    directoryName: '人工智能全栈开发',
+    directoryFocus: 'AI 原生 / 软件工程',
     coverLines: ['AI 原生全栈', '系统开发者挑战'],
     motto: 'Don’t Just Tell. Build.',
     date: january, site: huzhou, priority: true, grade,
     fields: ['计算机科学', '软件工程', '人工智能', '数据科学'],
     brief: '把一个真实需求做成别人能打开、能使用的 AI 产品。在 24 小时独立开发中完成发布。',
-    imageAlt: '学生在笔记本电脑上编写代码，外接屏显示项目面板',
+    imageAlt: '屏幕左侧展示个人作品集和三个项目缩略图，右侧展示带语法高亮的页面组件与样式代码',
     practiceAlt: '学生在手机和笔记本电脑上对照测试作品集页面，桌上摆着手绘线框稿',
     challenge: ['上线你的', '第一款 AI 产品'],
     challengeLead: '从用户的一次操作出发，打通界面、服务和数据，再把产品部署到云端。',
@@ -69,12 +73,13 @@ export const tracks: MakerTrack[] = [
     difficulty: '综合进阶',
     title: '集成电路与智能穿戴装置创新设计',
     short: '智能穿戴',
+    directoryName: '智能穿戴电路设计',
     coverLines: ['集成电路与', '智能穿戴装置'],
     motto: 'From Chip to Product.',
     date: february, site: huzhou, priority: true, grade,
     fields: ['电子信息', '集成电路', '嵌入式系统', '生物医学工程'],
     brief: '从电路图和一块 PCB 开始，把传感器、屏幕和 AI 语音做进能戴在手腕上的设备。',
-    imageAlt: '腕戴式智能设备与电路板主题概念图',
+    imageAlt: '腕表主板的 PCB 设计图，红蓝走线连接芯片、焊盘与传感器封装',
     practiceAlt: '学生在电子工作台前佩戴黑色方形手表，观察表盘上的波形',
     challenge: ['让第一块板子', '在腕上工作'],
     challengeLead: '在运动追踪场景中检查采样、显示与交互，让每一次设计修改都有测试记录。',
@@ -99,6 +104,7 @@ export const tracks: MakerTrack[] = [
     difficulty: '综合进阶',
     title: '多模态无人机创新设计',
     short: '多模态无人机',
+    directoryName: '多模态无人机设计',
     coverLines: ['多模态无人机', '创新设计'],
     motto: 'Make It Fly.',
     date: january, site: huzhou, priority: true, grade,
@@ -129,6 +135,8 @@ export const tracks: MakerTrack[] = [
     difficulty: '进阶挑战',
     title: '具身智能机器人创新挑战',
     short: '具身智能机器人',
+    directoryName: '机械臂感知与抓取',
+    directoryFocus: '具身智能 / 机器人',
     coverLines: ['具身智能机器人', '创新挑战'],
     motto: 'Give It a Hand.',
     date: january, site: huzhou, priority: true, grade,
@@ -159,6 +167,8 @@ export const tracks: MakerTrack[] = [
     difficulty: '进阶挑战',
     title: '2027 HackMIT 中国赛区集训挑战',
     short: 'HackMIT 智能体',
+    directoryName: '大模型智能体开发',
+    directoryFocus: 'HackMIT 中国赛区',
     coverLines: ['HackMIT 中国赛区', '集训挑战'],
     motto: 'Build the Agent.',
     date: january, site: shenzhen, priority: false, grade,
@@ -189,6 +199,7 @@ export const tracks: MakerTrack[] = [
     difficulty: '进阶挑战',
     title: '无人驾驶多源融合感知创新挑战',
     short: '无人驾驶',
+    directoryName: '无人驾驶融合感知',
     coverLines: ['无人驾驶', '多源融合感知'],
     motto: 'Teach It to Drive.',
     date: february, site: huzhou, priority: false, grade,
