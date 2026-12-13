@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { tracks } from './tracks'
+import { makerImage } from './images'
 import './editorial.css'
 
 const chapterHref = (index: number) => '#maker-' + String(4 + 2 * index).padStart(2, '0')
-const asset = (id: string) => './assets/maker/' + id + '.webp'
 
 const exhibitTitles: Record<string, string> = {
   fullstack: '一款可上线的 AI 产品',
@@ -29,16 +29,38 @@ function Cover() {
       <div className="mke-cover-locations"><b>湖州 × 深圳</b><span>1 月 26 日开营 · 面向 8–12 年级</span></div>
     </div>
     <figure className="mke-poster">
-      <img src={asset('hero')} alt="蓝色关节机械臂在工作台上夹起一块电路板的概念图"/>
-      <figcaption><span>2027 / WINTER</span><b>人工智能创客马拉松</b></figcaption>
+      <img src={makerImage('hero')} alt="女生在笔记本电脑上输入代码，男生指向屏幕，两人面前摆着小车原型"/>
+      <figcaption>AI 生成场景示意</figcaption>
     </figure>
   </section>
 }
 
 const phases = [
-  { title: '定义问题', question: '谁会使用这件作品？', body: '从校园、家庭或模拟产业场景里选一个需求，写下目标用户、使用条件和验收标准。', record: '任务书 · 需求清单', photo: 'fullstack', alt: '全栈产品的开发工作台' },
-  { title: '制作原型', question: '第一版需要跑通什么？', body: '把核心任务拆成可测试的模块，完成软硬件联调。每日保留源码、参数和工程日志。', record: '原型 · 版本记录', photo: 'wearable', alt: '穿戴设备的电路与硬件' },
-  { title: '验证与答辩', question: '怎样证明它真的有效？', body: '在约定场景里重复测试，比较改动前后的表现。用现场演示、数据与技术报告解释设计取舍。', record: '测试记录 · 项目答辩', photo: 'arm', alt: '用于分拣测试的机械臂' },
+  {
+    title: 'SRTP', term: 'Student Research Training Program', heading: '大学生科研训练计划',
+    body: '浙江大学的 SRTP 采用立项、中期检查和结题答辩组织学生研究。本营借鉴这一方法，要求学员提出可检验的问题，记录实验条件，并用数据说明设计取舍。',
+    label: '研究证据', record: '研究计划 · 实验日志 · 结题报告', photo: 'arm-practice', alt: '桌面机械臂正在夹取黄色方块',
+  },
+  {
+    title: 'PBL', term: 'Project Based Learning', heading: '项目式学习',
+    body: '项目式学习以真实、复杂的问题组织持续探究。以导航小车为例，学员先界定“到达指定位置”的标准，再学习定位与规划，依据实测偏差修订方案并公开演示。',
+    label: '学习证据', record: '设计草案 · 迭代对照 · 作品演示', photo: 'rover-practice', alt: '实验小车在室内验证导航方案',
+  },
+  {
+    title: '定义问题', term: 'Problem definition', heading: '把使用需求转化为验收标准',
+    body: '以知识库助手为例，先访谈使用者，梳理需要检索的问题与可用资料。再选取有标准答案的问题作为测试样本，约定回答准确性与出处可追溯性的判据。',
+    label: '阶段产出', record: '需求说明 · 测试样本 · 验收标准', photo: 'agent-practice', alt: '智能体应用的知识检索与测试场景',
+  },
+  {
+    title: '制作原型', term: 'Prototype development', heading: '让关键功能在原型上运行',
+    body: '以智能穿戴装置为例，分别验证传感器采样、固件处理和屏幕显示，再连接三个模块。每次修改都记录电路或固件版本，便于定位异常并复现实验。',
+    label: '阶段产出', record: '功能原型 · 接口定义 · 版本记录', photo: 'wearable-practice', alt: '学生在工作台旁查看腕戴原型的屏幕波形',
+  },
+  {
+    title: '验证与答辩', term: 'Evaluation and defense', heading: '用重复测试解释设计取舍',
+    body: '以机械臂分拣为例，在相同光照与物体位置下重复抓取，比较两版方案的成功率。答辩时结合失败样本说明误差来源、适用条件与下一轮改进方向。',
+    label: '阶段产出', record: '对照数据 · 误差分析 · 答辩演示', photo: 'arm', alt: '配有夹爪的教学机械臂原型',
+  },
 ]
 
 function Method() {
@@ -47,23 +69,24 @@ function Method() {
   return <section className="mke-page mke-method" aria-labelledby="mke-method-title">
     <p className="mke-eyebrow"><i/>ENGINEERING PRACTICE</p>
     <h1 className="mke-title" id="mke-method-title">一个问题，怎样成为一件作品？</h1>
-    <p className="mke-sub">以浙江大学控制学院 SRTP 科研训练方法为参考，用 PBL 项目式学习串起设计、制作与验证。</p>
+    <p className="mke-sub">借鉴浙江大学的科研训练方法，把一次项目式学习落实到问题定义、原型制作和实验验证。</p>
     <div className="mke-method-body">
       <div className="mke-method-left">
-        <div className="mke-phase-tabs" role="group" aria-label="工程训练阶段">
+        <div className="mke-phase-tabs" role="group" aria-label="科研训练方法与工程实践阶段">
           {phases.map(({ title }, i) => <button type="button" key={title} aria-pressed={selection === i} onClick={() => select(i)}>{title}</button>)}
         </div>
         <article key={phase.title} className="mke-phase-content" aria-live="polite">
-          <h2>{phase.question}</h2><p>{phase.body}</p>
-          <div className="mke-written"><b>这一阶段留下</b><span>{phase.record}</span></div>
+          <small lang="en">{phase.term}</small>
+          <h2>{phase.heading}</h2><p>{phase.body}</p>
+          <div className="mke-written"><b>{phase.label}</b><span>{phase.record}</span></div>
         </article>
       </div>
-      <figure className="mke-method-photo"><img key={phase.photo} src={asset(phase.photo)} alt={phase.alt}/></figure>
+      <figure className="mke-method-photo"><img key={phase.photo} src={makerImage(phase.photo)} alt={phase.alt}/></figure>
     </div>
     <dl className="mke-metrics">
       <div><dt>持续开展工程实践</dt><dd>8 <small>年</small></dd></div>
       <div><dt>寒暑假累计开营</dt><dd>16 <small>季</small></dd></div>
-      <div><dt>持续迭代工程主题</dt><dd>N<span>+</span></dd></div>
+      <div><dt>持续迭代的工程主题</dt><dd>26 <small>项</small></dd></div>
       <div><dt>累计参与学员</dt><dd><small>近</small> 1,000 <small>名</small></dd></div>
     </dl>
   </section>
@@ -77,12 +100,12 @@ function Directory() {
     <div className="mke-dir-body">
       <nav className="mke-track-list" aria-label="直接进入主题章节">
         {tracks.map((item, i) => <a key={item.id} className={current === i ? 'is-shown' : ''} href={chapterHref(i)} onFocus={() => choose(i)} onMouseEnter={() => choose(i)}>
-          <span className="mke-idx">{String(i + 1).padStart(2, '0')}</span>
-          <span className="mke-list-copy"><strong>{item.short}</strong><small>{item.fields.slice(0, 2).join(' / ')}</small></span>
+          <span className="mke-idx">{item.number}</span>
+          <span className="mke-list-copy"><strong>{item.short}</strong><small><b className="mke-level">难度 · {item.difficulty}</b>{item.fields.slice(0, 2).join(' / ')}</small></span>
           {item.priority && <span className="mke-recruiting">重点招募</span>}<Arrow/>
         </a>)}
       </nav>
-      <figure className="mke-dir-preview"><img key={track.id} src={asset(track.id)} alt={track.imageAlt}/>
+      <figure className="mke-dir-preview"><img key={track.id} src={makerImage(track.id)} alt={track.imageAlt}/>
         <figcaption><small>结营作品</small><strong>{exhibitTitles[track.id]}</strong></figcaption>
       </figure>
     </div>
@@ -114,7 +137,7 @@ function Calendar() {
       </div>
       <div key={selected} className="mke-cal-programs" aria-live="polite">
         {programs.map(({ track, index }) => <a key={track.id} href={chapterHref(index)}>
-          <img src={asset(track.id)} alt=""/>
+          <img src={makerImage(track.id)} alt=""/>
           <div><small>{track.site}</small><strong>{track.short}</strong></div><Arrow/>
         </a>)}
       </div>
