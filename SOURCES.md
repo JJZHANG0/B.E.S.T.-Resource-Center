@@ -73,6 +73,6 @@ TC 课程采用 STEMHUB 提供的《2026–2027 TC 美国青少年科技创新�
 ## AI-Makerathon · 2027 寒假营
 
 - 营期、地点、适合年级、学科构成、项目任务与交付物依据 STEMHUB 提供的寒假简章和六张项目单页。8 年、16 季、26 项持续迭代的工程主题与近千名学员为项目方的累计口径。招募顺序采用项目方本期安排，难度标签按专业先修要求和任务复杂度估计，供选营参考。无人机营的本期项目单列出浙江大学湖州研究院，选营表据此列为湖州。
-- 第二页的 SRTP 释义与立项、检查、答辩环节参考浙江大学本科生院的科研训练说明。PBL 释义参考 PBLWorks 对项目式学习的界定。各页的工程案例结合本营课程编写。[浙江大学本科生实践创新项目管理问答](https://ugrs.zju.edu.cn/2009/1112/c28228a1157386/page.htm) · [PBLWorks 项目式学习说明](https://www.pblworks.org/gold-standard/what-is-pbl)
+- 第二页的 SRTP 释义、导师指导及研究过程考核参考浙江大学本科生院的科研训练说明。传感器测量是本营应用该方法的教学示例。PBL 的释义参考 PBLWorks 对项目式学习的界定。[浙江大学本科生实践创新项目管理问答](https://ugrs.zju.edu.cn/2009/1112/c28228a1157386/page.htm) · [浙江大学 SRTP 项目评审说明](https://ugrs.zju.edu.cn/2011/0329/c1301a156486/page.htm) · [PBLWorks 项目式学习说明](https://www.pblworks.org/gold-standard/what-is-pbl)
 - HackMIT 寒假训练中的 24 小时开发挑战与 2027 年 3 月 26–28 日举办的 36 小时中国站正赛分别说明。受邀名额是中国站赛事安排。[HackMIT 中国站](https://china.hackmit.org/) · [赛事报名说明](https://aislmall.com/zh/collections/harvard-programmes/products/hackmit-china-2027)
-- 总封面与六个主题的产品图、实践图共 13 幅，由 Image Tool 为本演示生成。产品外形参考项目方提供的六张海报左上角的概念图，人物与教学场景均为示意。
+- 总封面、科研实验场景及六个主题的封面图和实践图共 14 幅，由 Image Tool 为本演示生成。视觉参考包括项目方提供的产品概念海报、作品集页面和 PCB 布线示例。人物与教学场景均为示意。
