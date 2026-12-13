@@ -12,6 +12,10 @@
   <a href="https://jjzhang0.github.io/B.E.S.T.-Resource-Center/#slide-01"><img src="./docs/readme/conrad.svg" alt="进入康莱德 18 页互动演示"></a>
 </p>
 
+## AI-Makerathon · 2027 寒假营
+
+17 页互动宣讲涵盖全栈开发、HackMIT 智能体、智能穿戴、多模态无人机、具身机械臂和无人驾驶六个主题。每个主题有独立海报与项目实践页，可从目录跳转，或按营期比较地点和学习方向。[进入寒假营演示][maker] · [选择主题][maker-tracks] · [查看营期][maker-dates]
+
 ## TC 美国青少年科技创新挑战赛
 
 2026–2027 赛季课件从真实社区问题出发，介绍三个年龄组、两条参赛通道、官方时间线、技术作品与英文提交材料，再进入 STEMHUB 的 28 小时指导计划和师资目录。16 页互动课件配有赛事现场照片、作品示意和可切换的课堂练习。29 页 PowerPoint 版将分组选项和师资资料分别展开，适合离线投影。[打开互动课件][tc] · [下载 TC 培训 PowerPoint](./public/assets/tc/Technovation-2026-2027.pptx)
@@ -55,7 +59,7 @@
 | 创业挑战 | DC 钻石挑战赛 | 资料筹备中 |
 | 学术研究与工程 | CTB 全国青年研究创新论坛<br>PRIME 一对一工程定制科研课题 | 资料筹备中 |
 | 公益传播 | iHOSA 公益传媒研习 | 资料筹备中 |
-| 创客营地 | 创客马拉松寒暑假学术营地 | 资料筹备中 |
+| 创客营地 | 创客马拉松寒暑假学术营地 | [进入寒假营演示][maker] |
 
 ## 本地运行
 
@@ -113,6 +117,9 @@ Vercel 可使用 Vite 预设、`npm ci` 安装依赖、`npm run build` 构建，
 
 赛事指南、赛历、成绩统计口径，以及照片、地球贴图和字体的署名与许可，见[资料与素材来源](./SOURCES.md)。
 
+[maker]: https://jjzhang0.github.io/B.E.S.T.-Resource-Center/#maker-01
+[maker-tracks]: https://jjzhang0.github.io/B.E.S.T.-Resource-Center/#maker-03
+[maker-dates]: https://jjzhang0.github.io/B.E.S.T.-Resource-Center/#maker-16
 [tc]: https://jjzhang0.github.io/B.E.S.T.-Resource-Center/#tc-01
 [conrad]: https://jjzhang0.github.io/B.E.S.T.-Resource-Center/#slide-01
 [tracks]: https://jjzhang0.github.io/B.E.S.T.-Resource-Center/#slide-06

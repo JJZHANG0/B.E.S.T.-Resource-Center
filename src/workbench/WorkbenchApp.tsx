@@ -1,4 +1,6 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
+import { MakerDeck } from '../maker/MakerDeck'
+import { makerTitles } from '../maker/pages'
 import { TCDeck } from '../tc/TCDeck'
 import { tcTitles } from '../tc/shared'
 import ConradDeck from '../App'
@@ -49,9 +51,10 @@ function rememberAccess(granted: boolean) {
 export function WorkbenchApp() {
   const hash = useSyncExternalStore(subscribeToLocation, getHash)
   const page = slideNumber(hash)
-  const tcMatch = /^#tc-(\d+)$/.exec(hash)
-  const tcPage = tcMatch ? Math.min(tcTitles.length,Math.max(1,Number(tcMatch[1]))) : null
-  const onWorkbench = page === null && tcPage === null
+  const deckLink = /^#(tc|maker)-(\d+)$/.exec(hash)
+  const deckTitles = deckLink?.[1] === 'maker' ? makerTitles : tcTitles
+  const deckPage = deckLink && Math.min(deckTitles.length, Math.max(1, Number(deckLink[2])))
+  const onWorkbench = page === null && deckPage === null
   const [granted, setGranted] = useState(readAccess)
   const [selectedProject, setSelectedProject] = useState<TrainingProject | null>(null)
   const lockedLink = page !== null && Boolean(conradProject.accessDigest) && !granted
@@ -92,7 +95,9 @@ export function WorkbenchApp() {
     if (lockedLink) window.location.replace('#workbench')
   }
 
-  if (tcPage !== null) return <TCDeck page={tcPage}/>
+  if (deckPage !== null) {
+    return deckLink?.[1] === 'maker' ? <MakerDeck page={deckPage}/> : <TCDeck page={deckPage}/>
+  }
   if (page !== null && !lockedLink) return <ConradDeck page={page} go={goToSlide}/>
   const dialogProject = lockedLink ? conradProject : selectedProject
   return <>

@@ -1,0 +1,251 @@
+.mkt-cover,
+.mkt-project {
+  height: 100%;
+  width: 100%;
+  font-family: var(--display);
+}
+
+.mkt-cover {
+  --cover-bg: var(--mk-paper);
+  --cover-ink: var(--mk-black);
+  --cover-accent: var(--mk-blue);
+  --cover-rule: #bdc0b7;
+  display: grid;
+  grid-template-columns: 46% 54%;
+  background: var(--cover-bg);
+  color: var(--cover-ink);
+}
+.mkt-cover-ink {
+  --cover-bg: var(--mk-black);
+  --cover-ink: #f7f4ee;
+  --cover-accent: #ff8560;
+  --cover-rule: #535954;
+}
+.mkt-cover-blue {
+  --cover-bg: var(--mk-blue);
+  --cover-ink: #fff;
+  --cover-accent: #fff;
+  --cover-rule: #7b98f0;
+}
+.mkt-cover-copy {
+  padding: 48px 48px 46px 62px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-width: 0;
+}
+.mkt-eyebrow {display:flex;align-items:center;gap:20px}
+.mkt-chapter-counter {
+  margin: 0;
+  font: 650 16px/1.35 var(--display);
+  letter-spacing: .1em;
+}
+.mkt-chapter-counter span {color:#8c9189;margin:0 8px}
+.mkt-priority {
+  border-left: 1px solid var(--cover-rule);
+  padding-left: 18px;
+  color: var(--cover-accent);
+  font-size: 16px;
+  font-weight: 650;
+}
+.mkt-cover-heading {align-self:center;padding:30px 0}
+.mkt-motto {
+  color: var(--cover-accent);
+  font: 500 31px/1.1 var(--display);
+  letter-spacing: -.045em;
+  margin: 0 0 20px;
+}
+.mkt-cover h1 {
+  margin: 0 0 25px;
+  font: 710 66px/1.12 var(--display);
+  letter-spacing: -.065em;
+}
+.mkt-cover h1 span {display:block}
+.mkt-brief {
+  max-width: 22em;
+  margin: 0;
+  font: 430 24px/1.6 var(--sans);
+  text-wrap: pretty;
+}
+.mkt-cover-details {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 21px;
+  border-top: 1px solid var(--cover-rule);
+  margin: 0;
+  padding-top: 18px;
+}
+.mkt-cover-details dt {font-size:15px;letter-spacing:.04em;margin-bottom:4px}
+.mkt-cover-details dd {margin:0;font-size:22px;font-weight:630;white-space:nowrap;line-height:1.6}
+.mkt-cover-details .mkt-date {font-size:29px;line-height:1.2;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.mkt-cover-image {
+  background: #b7bdc3;
+  margin: 0;
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+.mkt-cover-image img {
+  height: 100%;
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+.mkt-cover-image figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  position: absolute;
+  inset: auto 0 0;
+  padding: 14px 27px;
+  background: #151918e8;
+  color: #fff;
+  font-size: 15px;
+  letter-spacing: .03em;
+}
+.mkt-cover-image figcaption b {font-size:13px;font-weight:500;color:#d1d5d1;white-space:nowrap}
+.mkt-project {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  column-gap: 70px;
+  background: var(--mk-paper);
+  color: var(--mk-black);
+  padding: 47px 66px 42px;
+}
+.mkt-project-cover {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.mkt-project .mkt-chapter-counter {color:#3f4841;font-size:14px;letter-spacing:.075em}
+.mkt-project h1 {
+  margin: 23px 0 13px;
+  font: 700 54px/1.12 var(--display);
+  letter-spacing: -.07em;
+  text-wrap: balance;
+}
+.mkt-project h1 span {display:block}
+.mkt-project-lead {font:430 22px/1.6 var(--sans);color:#465148;margin:0}
+.mkt-project-cover picture {
+  width: 100%;
+  height: 228px;
+  margin: auto 0 0;
+  background: #d1d7d2;
+  display: block;
+  overflow: hidden;
+}
+.mkt-project-cover picture img {width:100%;height:100%;object-fit:cover;display:block}
+.mkt-project-eligibility {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-top: 10px;
+  margin-top: 6px;
+  border-top: 1px solid #a4aaa1;
+  font-size: 16px;
+  color: #414b42;
+}
+.mkt-project-eligibility b {font-weight:600}
+.mkt-project-info {min-width:0;border-top:2px solid var(--mk-black)}
+.mkt-switches {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  border-bottom: 1px solid #b9beb6;
+}
+.mkt-switches button {
+  border: 0;
+  background: transparent;
+  color: #49524a;
+  padding: 17px 8px;
+  font: 620 22px/1.3 var(--display);
+  transition: color .17s, background-color .17s;
+}
+.mkt-switches button:hover {color:var(--mk-black);background:#e0e3da}
+.mkt-switches button[aria-pressed="true"] {background:var(--mk-blue);color:#fff}
+.mkt-switches button:focus-visible {outline-color:var(--mk-orange);outline-offset:-4px}
+.mkt-project-rows {margin:0;padding:0;list-style:none}
+.mkt-project-rows li {
+  display: grid;
+  grid-template-columns: 40px minmax(0,1fr);
+  gap: 13px;
+  padding: 21px 0;
+  border-bottom: 1px solid #bcc1b8;
+}
+.mkt-row-index {font:560 22px/1.4 var(--display);color:var(--mk-blue);letter-spacing:-.05em}
+.mkt-panel h3 {font:670 28px/1.23 var(--display);letter-spacing:-.04em;margin:0}
+.mkt-project-rows p,.mkt-fit-line p {
+  font: 420 20px/1.5 var(--sans);
+  color: #414c43;
+  margin: 6px 0 0;
+}
+.mkt-links {display:flex;gap:22px;margin-top:14px}
+.mkt-links a {font-size:16px;font-weight:620;color:#123cb2;text-underline-offset:4px}
+.mkt-fit {padding-top:25px}
+.mkt-chart {display:flex;height:14px;gap:2px;margin:20px 0}
+.mkt-chart span {height:100%;flex-shrink:1}
+.mkt-color-0 {background:#174ae4}
+.mkt-color-1 {background:#252f3e}
+.mkt-color-2 {background:#ff6938}
+.mkt-color-3 {background:#a5b4cd}
+.mkt-legend {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 26px;margin:0 0 18px}
+.mkt-legend div {display:flex;align-items:baseline;justify-content:space-between;gap:4px}
+.mkt-legend dt {font-size:18px;color:#414c43}
+.mkt-legend i {display:inline-block;width:9px;height:9px;margin-right:7px}
+.mkt-legend dd {font-size:21px;font-weight:650;letter-spacing:-.03em;margin:0}
+.mkt-fit-line {padding:18px 0;border-top:1px solid #b8bfb5}
+.mkt-fit-line b {font-size:20px}
+
+@media (prefers-reduced-motion:no-preference) {
+  .mkt-cover-image img {animation:mkt-image-reveal 1.15s cubic-bezier(.16,.7,.16,1) both}
+  .mkt-cover-heading h1 span,.mkt-motto,.mkt-brief,.mkt-cover-details {animation:mkt-rise .72s cubic-bezier(.2,.75,.2,1) backwards}
+  .mkt-cover-heading h1 span {animation-delay:.11s}
+  .mkt-cover-heading h1 span:nth-child(2) {animation-delay:.19s}
+  .mkt-brief {animation-delay:.26s}
+  .mkt-cover-details {animation-delay:.34s}
+  .mkt-panel-change {animation:mkt-rise .31s cubic-bezier(.2,.75,.2,1) both}
+  .mkt-chart {transform-origin:0 50%;animation:mkt-chart-in .5s cubic-bezier(.2,.65,.2,1) both}
+  @keyframes mkt-rise {from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes mkt-chart-in {from{transform:scaleX(.05)}to{transform:scaleX(1)}}
+  @keyframes mkt-image-reveal {
+    from{clip-path:inset(0 0 0 16%);transform:scale(1.045)}
+    to{clip-path:inset(0);transform:scale(1)}
+  }
+}
+
+.mk-compact .mkt-cover {height:auto;min-height:calc(100dvh - 91px);display:flex;flex-direction:column}
+.mk-compact .mkt-cover-copy {padding:27px clamp(20px,5vw,42px) 20px}
+.mk-compact .mkt-chapter-counter {font-size:12px}
+.mk-compact .mkt-priority {font-size:13px}
+.mk-compact .mkt-cover-heading {padding:24px 0 21px}
+.mk-compact .mkt-motto {font-size:clamp(20px,4.4vw,30px);margin-bottom:12px}
+.mk-compact .mkt-cover h1 {font-size:clamp(35px,8.3vw,67px);margin-bottom:15px}
+.mk-compact .mkt-brief {font-size:17px;line-height:1.55;max-width:36em}
+.mk-compact .mkt-cover-details {grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:10px;padding-top:12px}
+.mk-compact .mkt-cover-details dt {font-size:12px}
+.mk-compact .mkt-cover-details dd {font-size:clamp(14px,3.6vw,21px);white-space:normal}
+.mk-compact .mkt-cover-details .mkt-date {font-size:22px}
+.mk-compact .mkt-cover-image {flex:1;min-height:240px}
+.mk-compact .mkt-cover-image img {position:absolute;inset:0;object-fit:cover}
+.mk-compact .mkt-cover-image figcaption {padding:9px 15px;font-size:12px;gap:5px}
+.mk-compact .mkt-cover-image figcaption b {font-size:11px}
+.mk-compact .mkt-project {height:auto;min-height:calc(100dvh - 91px);display:block;padding:27px clamp(18px,5vw,42px)}
+.mk-compact .mkt-project h1 {font-size:clamp(34px,7vw,54px);margin:16px 0 10px}
+.mk-compact .mkt-project-lead {font-size:17px}
+.mk-compact .mkt-project-cover picture {height:clamp(140px,32vw,260px);margin-top:18px}
+.mk-compact .mkt-project-eligibility {font-size:14px;margin:7px 0 22px;padding-top:6px}
+.mk-compact .mkt-switches button {min-height:46px;font-size:clamp(15px,3.8vw,19px);padding:12px 3px}
+.mk-compact .mkt-project-rows li {grid-template-columns:26px minmax(0,1fr);padding:15px 0;gap:8px}
+.mk-compact .mkt-row-index {font-size:17px}
+.mk-compact .mkt-panel h3 {font-size:22px}
+.mk-compact .mkt-project-rows p,.mk-compact .mkt-fit-line p {font-size:16px}
+.mk-compact .mkt-fit {padding-top:17px}
+.mk-compact .mkt-fit-line {padding:13px 0}
+.mk-compact .mkt-fit-line b {font-size:17px}
+.mk-compact .mkt-legend {column-gap:12px}
+.mk-compact .mkt-legend dt,.mk-compact .mkt-legend dd {font-size:14px}
+@media (max-width:420px) {
+  .mk-compact .mkt-legend {grid-template-columns:1fr;gap:5px}
+  .mk-compact .mkt-legend div {justify-content:flex-start;gap:8px}
+}

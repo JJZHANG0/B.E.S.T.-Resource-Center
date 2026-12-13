@@ -69,3 +69,9 @@ TC 课程采用 STEMHUB 提供的《2026–2027 TC 美国青少年科技创新�
 - 项目视频、源码、英文书面材料、分组评分表与教育津贴以本季官方提交与奖项页为据。[作品提交指南](https://technovationchallenge.org/submission-guidelines/) · [奖项设置](https://technovationchallenge.org/award-structure/)
 - 评委席、学生路演、原型演示和全球峰会合影取自 Technovation 的 2025 评委手册。照片截取自原文的独立配图，年份指手册版本。[官方评委手册](https://technovationchallenge.org/wp-content/uploads/2025/04/Technovation_Judge-Team-Building_Handbook-2025-April.pdf)
 - 两种开班月份、课时和师资履历由 STEMHUB 提供。项目书中未列明各课的具体日期，五个招募课题的名称及 Ms. Z 的简介也待项目方补充。
+
+## AI-Makerathon · 2027 寒假营
+
+- 营期、地点、适合年级、学科构成、项目任务与交付物依据 STEMHUB 提供的寒假简章和六张项目单页。8 年、16 季、近千名学员为项目方的历年累计记录。两所基地按各主题的本期项目单列出。无人机单页仅列浙江大学湖州研究院，因此本期选营表列湖州。
+- HackMIT 寒假训练中的 24 小时开发挑战与 2027 年 3 月 26–28 日举办的 36 小时中国站正赛分别说明。受邀名额是中国站赛事安排。[HackMIT 中国站](https://china.hackmit.org/) · [赛事报名说明](https://aislmall.com/zh/collections/harvard-programmes/products/hackmit-china-2027)
+- 总封面与六张主题图为本演示使用 Image Tool 生成的工程概念图，用作课程主题插画。
