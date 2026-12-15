@@ -98,7 +98,7 @@ export function ProjectDialog(props: ProjectDialogProps) {
         </button>
       </header>
       {ready ? <form className="project-dialog-body" noValidate onSubmit={enterProject}>
-        <p id="project-dialog-description">{annual ? '输入访问密码，查看 15 页年度计划演示。' : needsPassword ? '输入访问密码，即可查看项目培训演示。' : '项目培训演示已就绪。'}</p>
+        <p id="project-dialog-description">{annual ? '输入访问密码，查看 14 页年度计划演示。' : needsPassword ? '输入访问密码，即可查看项目培训演示。' : '项目培训演示已就绪。'}</p>
         {needsPassword && <div className="project-dialog-field">
           <label htmlFor="project-access-code">访问密码</label>
           <div className={'project-dialog-input' + (error ? ' invalid' : '')}>
