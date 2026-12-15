@@ -5,6 +5,7 @@ import { TCDeck } from '../tc/TCDeck'
 import { tcTitles } from '../tc/shared'
 import ConradDeck from '../App'
 import { pad, slides } from '../data/slides'
+import { AnnualPlan, planHash } from './AnnualPlan'
 import { Workbench } from './Workbench'
 import { ProjectDialog } from './ProjectDialog'
 import { conradProject, type TrainingProject } from './projects'
@@ -68,6 +69,7 @@ export function WorkbenchApp() {
 
   useEffect(() => {
     if (onWorkbench || lockedLink) document.title = workbenchTitle
+    if (hash === planHash) setSelectedProject(null)
     if (page !== null && hash !== '#slide-' + pad(page)) {
       window.location.replace('#slide-' + pad(page))
     }
@@ -99,6 +101,7 @@ export function WorkbenchApp() {
     return deckLink?.[1] === 'maker' ? <MakerDeck page={deckPage}/> : <TCDeck page={deckPage}/>
   }
   if (page !== null && !lockedLink) return <ConradDeck page={page} go={goToSlide}/>
+  if (hash === planHash) return <AnnualPlan><Workbench onOpenProject={openProject}/></AnnualPlan>
   const dialogProject = lockedLink ? conradProject : selectedProject
   return <>
     <Workbench onOpenProject={openProject}/>

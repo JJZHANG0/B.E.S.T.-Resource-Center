@@ -122,3 +122,41 @@
   .wb-card-name { font-size:21px; margin-bottom:10px; }
 }
 @media (prefers-reduced-motion: reduce) { .wb-project { transition:none; } .wb-project:hover{ transform:none; } }
+
+/* The annual plan belongs to the workbench, separate from training projects. */
+.wb-shortcuts, .wb-annual-shortcut, .wb-plan-viewer header, .wb-plan-viewer button {
+  display: flex; align-items: center;
+}
+.wb-shortcuts { gap: 15px; }
+.wb-annual-shortcut {
+  position: relative; min-height: 38px; padding: 0 15px; gap: 8px;
+  font: 550 14px/1.25 var(--display); letter-spacing: .025em; color: #f4f8fa;
+  background: #ccf2ff0c; border: 1px solid #bcdae746; border-radius: 8px; text-decoration: none;
+}
+.wb-annual-shortcut::before { content: ''; position: absolute; inset: -4px 0; }
+.wb-annual-shortcut svg, .wb-plan-viewer button svg { width: 17px; height: 17px; color: #ffb687; }
+.wb-annual-shortcut:hover { border-color: #ffc49d; background: #ffb58311; }
+.wb-mast .wb-shortcuts :is(a,button):focus-visible, .wb-plan-viewer button:focus-visible { outline: 2px solid #ffb687; outline-offset: 2px; }
+.wb-plan-viewer { width: 100%; height: 100%; background: #f5f4f7; display: grid; grid-template-rows: auto minmax(0,1fr); }
+.wb-plan-viewer header {
+  padding: env(safe-area-inset-top) clamp(16px,3vw,48px) 0;
+  background: #102637; color: #f7fafb; gap: 20px;
+}
+.wb-plan-viewer button { background: transparent; border: none; padding: 0; gap: 8px; min-height: 46px; font-size: 14px; }
+.wb-plan-viewer button:hover { color: #ffbd92; }
+.wb-plan-viewer h1 { font: 550 15px/1.25 var(--display); padding-left: 20px; border-left: 1px solid #577180; margin: 0; }
+.wb-plan-viewer header span { margin-left: auto; color: #b2c9d4; font-size: 12px; }
+.wb-plan-viewer iframe { display: block; width: 100%; height: 100%; border: none; }
+@media(max-width:580px) {
+  .wb-shortcuts { gap: 8px; }
+  .wb-annual-shortcut { font-size:13px; min-height:36px; padding: 0 10px; gap: 6px; }
+  .wb-mast .wordmark { gap: 5px; }
+  .wb-mast .wordmark strong { font-size: 18px; }
+  .wb-mast .wordmark svg { width: 28px; }
+  .wb-directory-shortcut { padding: 0; width: 44px; margin-right: -10px; }
+  .wb-directory-shortcut svg { width:18px; height:18px; }
+  .wb-directory-shortcut span, .wb-plan-viewer header span { display: none; }
+  .wb-plan-viewer header { gap: 12px; }
+  .wb-plan-viewer h1 { padding-left: 12px; font-size: 14px; }
+}
+@media(max-width:350px) { .wb-plan-year { display: none; } }

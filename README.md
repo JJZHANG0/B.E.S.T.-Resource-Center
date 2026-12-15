@@ -12,6 +12,10 @@
   <a href="https://jjzhang0.github.io/B.E.S.T.-Resource-Center/#slide-01"><img src="./docs/readme/conrad.svg" alt="进入康莱德 18 页互动演示"></a>
 </p>
 
+## 年度项目计划
+
+点击工作台页眉的[2027 年度计划](https://jjzhang0.github.io/B.E.S.T.-Resource-Center/#annual-2027)，输入访问密码即可演示。使用方向键翻页，按 M 打开目录，按 F 切换全屏。退出演示或刷新页面后需重新输入密码。
+
 ## AI-Makerathon · 2027 寒假营
 
 17 页互动宣讲介绍科研训练与项目式学习，以及六个营地的专业内容和结营作品。本期重点招募全栈开发、智能穿戴、多模态无人机和具身机械臂，另设 HackMIT 智能体与无人驾驶主题。可按难度选择主题，或按营期比较地点。[进入寒假营演示][maker] · [选择主题][maker-tracks] · [查看营期][maker-dates]
@@ -73,6 +77,23 @@ npm run dev
 打开终端给出的地址即可预览。运行 `npm run build` 会先检查 TypeScript，再生成可离线打开的 `dist/`，并复制资料来源和署名文件。运行 `npm run preview` 可在本机按静态站点方式检查构建结果。
 
 ## 维护与发布
+
+<details>
+<summary><strong>更新加密的年度计划</strong></summary>
+
+请把原始单文件 HTML 保存在仓库外。在项目根目录用 macOS 的 zsh 执行以下命令，按提示输入密码。
+
+```sh
+read -rs 'plan_password?输入年度计划密码 ' && printf '%s\n' "$plan_password" | node scripts/pack-annual-plan.mjs "/完整路径/年度计划.html"
+unset plan_password
+npm run build
+```
+
+打包脚本会压缩原文件，使用随机盐、PBKDF2-SHA256 和 AES-256-GCM 生成 `public/assets/annual/plan-2027.js`。仅发布加密的演示文件及构建产物，勿将密码或原稿提交到 Git。该文件会在用户提交密码时加载。浏览器在内存中解密，离线包请保留完整目录并使用支持 Web Crypto 和 DecompressionStream 的现代浏览器。
+
+静态站点无法限制离线猜测。请使用独立的长密码，需要限制到个人账号的资料应放在有服务端身份验证和授权的站点。更新密码不会撤回已下载的历史版本。
+
+</details>
 
 <details>
 <summary><strong>接入下一个项目的培训资料</strong></summary>

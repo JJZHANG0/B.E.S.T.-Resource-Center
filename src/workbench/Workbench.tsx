@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { planHash } from './AnnualPlan'
 import { Brand } from '../components/Icons'
 import { LibraryIllustration, ProjectArtwork } from './ProjectArtwork'
 import { trainingProjects, type TrainingProject } from './projects'
@@ -49,9 +50,18 @@ export function Workbench({onOpenProject}: {onOpenProject:(project: TrainingProj
     <div className="wb-hero">
       <header className="wb-mast wb-wrap">
         <Brand/>
-        <button type="button" className="wb-directory-shortcut" onClick={showDirectory}>浏览项目
-          <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 4l10 10M14 5v9H5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
-        </button>
+        <nav className="wb-shortcuts" aria-label="工作台快捷入口">
+          <a href={planHash} className="wb-annual-shortcut" aria-haspopup="dialog" aria-label="2027 年度计划">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="3.75" y="8.5" width="12.5" height="9" rx="2"/>
+              <path d="M6.3 8.5V6a3.7 3.7 0 0 1 7.4 0v2.5M10 12v2"/>
+            </svg>
+            <span><span className="wb-plan-year">2027 </span>年度计划</span>
+          </a>
+          <button type="button" className="wb-directory-shortcut" aria-label="浏览项目" onClick={showDirectory}><span>浏览项目</span>
+            <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 4l10 10M14 5v9H5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+          </button>
+        </nav>
       </header>
       <div className="wb-hero-body wb-wrap">
         <div className="wb-hero-copy">
