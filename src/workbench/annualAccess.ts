@@ -6,7 +6,7 @@ function loadCiphertext(): Promise<Uint8Array<ArrayBuffer>> {
       script.remove()
       reject(new Error('无法加载年度计划，请检查网络或离线文件后重试。'))
     }
-    script.src = './assets/annual/plan-2027.js?v=ac33f942c017'
+    script.src = './assets/annual/plan-2027.js?v=c26ae3fbca7c'
     script.onerror = fail
     script.onload = () => {
       try {
