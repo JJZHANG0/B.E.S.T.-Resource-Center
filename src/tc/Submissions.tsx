@@ -22,9 +22,9 @@ function Selector<T extends string>({ label, options, value, select }: {
 }
 
 const formats = {
-  '交互网页': ['Web App', '源码 ZIP ＋ 在线网址', '让评委直接操作核心功能，并从压缩包查看实现方式。'],
-  '编程硬件': ['Coded Hardware', '源码 ZIP 或项目链接', '机器人、传感装置等可选其一提交。在视频中拍下输入与设备响应。'],
-  '积木编程': ['Block Programming', '工程文件或平台链接', 'App Inventor 提交 .aia。Thunkable 提交项目详情链接。Beginner 还可提交 Scratch 项目页。'],
+  '交互网页': ['Web App', '源码 ZIP ＋ 在线网址', '提供可直接操作核心功能的在线网页，并附源码压缩包。'],
+  '编程硬件': ['Coded Hardware', '源码 ZIP 或项目链接', '机器人或传感设备可提交源码压缩包或项目网址。视频中展示输入与设备响应。'],
+  '积木编程': ['Block Programming', '工程文件或平台链接', 'App Inventor 提交 .aia。Thunkable 提交项目详情链接。仅 Beginner 可提交 Scratch 项目页。'],
 } as const
 type Format = keyof typeof formats
 const formatImages: Record<Format,StudioSubject> = {交互网页:'web',编程硬件:'hardware',积木编程:'blocks'}
@@ -33,17 +33,19 @@ function Manifest() {
   const [format, setFormat] = useState<Format>('交互网页')
   const [en, artifact, explanation] = formats[format]
   const checklist = [
-    ['项目登记', '确认荣誉守则并填写项目名称，可选上传团队照片。'],
-    ['技术作品', '标明编程语言或平台。按作品类型附上源代码、运行链接或两者。'],
-    ['项目视频', '提交一支最长 4 分钟的视频，呈现问题、开发过程和运行效果。'],
-    ['英文书面材料', '说明项目、开发过程和学习收获，并补齐所属组别的专项内容。'],
+    ['项目登记', '确认参赛组别、团队信息与项目名称。'],
+    ['技术作品', '开发交互式网页、App、AI 工具或编程硬件，按作品类型提交源代码、可访问链接或两者。', '计算机科学 · 工程与设计 · 数据分析 · 编程与 AI 应用 · 原型验证'],
+    ['项目视频', '用 4 分钟以内的视频展示真实问题、方案开发、用户反馈、迭代过程和运行效果。', '英文表达 · 视觉传播 · 项目叙事 · 演示与证据整合'],
+    ['英文书面材料', '说明研究与开发过程、伦理考量和学习反思。Junior 补充用户推广方案，Senior 补充商业画布。', '研究方法 · 社会科学 · 商业分析 · 英文写作 · 批判性思维'],
   ]
   return <section className="tc-paper tcsub-page">
     <TCHeading kicker="SUBMISSION GUIDELINES" title="数字作品与提交清单" lead="用代码或 AI 解决一个社区问题，并邀请真实用户试用。每支团队通过官方平台提交一套材料。"/>
     <div className="tcsub-manifest">
-      <div className="tcsub-file-list">{checklist.map(([name, desc], i) =>
+      <div className="tcsub-file-list">{checklist.map(([name, desc, skills], i) =>
         <div key={name} className="tcsub-file"><span className="tcsub-file-index">{String(i + 1).padStart(2, '0')}</span>
-          <div><h2>{name}</h2><p>{desc}</p></div></div>)}</div>
+          <div><h2>{name}</h2><p>{desc}</p>
+            {skills && <p className="tcsub-skills"><b>学科与技能</b>{skills}</p>}
+          </div></div>)}</div>
       <div className="tcsub-specimen">
         <h2>你的作品要交什么文件？</h2>
         <Selector label="技术作品形态" options={Object.keys(formats) as Format[]} value={format} select={setFormat}/>
@@ -66,15 +68,15 @@ const scenes = [
 ]
 const videoGuidance: Record<Division, string> = {
   Beginner: '演示 1–2 个关键功能，说明为什么选择这些工具。展示用户怎样试用，以及团队下一步想改进什么。',
-  Junior: '指出对应的联合国可持续发展目标（SDG）。用至少两轮迭代、调试记录和测试指标，说明反馈怎样改变了产品。',
-  Senior: '在 Junior 的技术与迭代证据之外，呈现问题成因、受影响人群与因素之间的联系，并简述市场、商业模式及财务计划。',
+  Junior: '关联一个 SDG，展示目标用户的反馈、至少两轮迭代和调试过程，用测试数据验证改进效果。',
+  Senior: '关联一个 SDG，解释问题的系统性成因与利益相关者。展示商业模式、至少两轮迭代及验证证据。',
 }
 
 function Video() {
   const [division,setDivision] = useState<Division>('Junior')
   const [scene,setScene] = useState(1)
   return <section className="tc-wine tcsub-page tcsub-video">
-    <TCHeading kicker="PROJECT VIDEO" title="四分钟项目视频" lead="一支视频同时讲清问题与技术。可上传至 YouTube 或 Vimeo，设置为公开或凭链接可看。"/>
+    <TCHeading kicker="PROJECT VIDEO" title="四分钟项目视频：从议题到影响" lead="一支视频同时讲清问题与技术。可上传至 YouTube 或 Vimeo，设置为公开或凭链接可看。"/>
     <div className="tcsub-video-grid"><div className="tcsub-edit">
       <div className="tcsub-edit-header"><strong>04<span>:</span>00</strong><div><b>视频时长上限</b><p>下方为课堂分镜建议，可根据作品调整。</p></div></div>
       <ol className="tcsub-scenes" aria-label="项目视频分镜">{scenes.map(([time, name, desc],i) =>
@@ -87,6 +89,16 @@ function Video() {
       <Selector label="视频各组侧重点" options={divisions} value={division} select={setDivision}/>
       <p key={division}>{videoGuidance[division]}</p>
     </div>
+    <section className="tcsub-impact">
+      <h2>社会责任与全球视野 <span lang="en">Social Responsibility &amp; Global Citizenship</span></h2>
+      <p>围绕一个联合国可持续发展目标（SDG），调研社区或环境问题。让真实用户试用技术方案，验证哪些变化可以持续。</p>
+      <ul aria-label="可关联的申请维度">
+        <li>社区参与 <span>Community Engagement</span></li>
+        <li>社会影响 <span>Social Impact</span></li>
+        <li>全球视野 <span>Global Citizenship</span></li>
+        <li>环境责任 <span>Environmental Stewardship</span></li>
+      </ul>
+    </section>
     <div className="tcsub-footer"><span>非英语配音须配英文字幕。英语配音也建议加字幕。</span><Source/></div>
   </section>
 }

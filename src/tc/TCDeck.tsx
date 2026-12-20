@@ -10,32 +10,76 @@ import './tc.css'
 const number = (n:number) => String(n).padStart(2,'0')
 function move(page:number) { location.hash = tcHref(page) }
 
-const firstQuestions = [
-  ['回忆一次经历','上一次遇到这个问题是什么时候？请带我走一遍当时的过程。'],
-  ['找到困难','哪一步最耽误时间？当时你试过哪些办法？'],
-  ['约定一次试用','如果我做出第一版，你愿意在什么场景里试用，并告诉我哪里还不好用？'],
+const reviewLinks = [
+  {page:3, title:'项目价值', text:'跨学科知识、科研能力、团队协作与成长经历'},
+  {page:4, title:'适合哪些学生', text:'G10–G11、夏校申请及考试时间规划'},
+  {page:11, title:'课程时间与形式', text:'两期开班，28 小时指导，约 1 个月核心实践'},
+  {page:14, title:'课题与专业匹配', text:'结合专业兴趣和用户需求，了解四个课题方向'},
+  {page:10, title:'导师与学生实践', text:'学生主导、导师指导与全过程记录'},
+  {page:13, title:'成果与留学衔接', text:'技术作品、竞赛材料与个人升学申请素材档案'},
 ]
+
 function Closing() {
-  const [question,setQuestion]=useState(0)
   return <section className="tc-close">
-    <div className="tc-closing-copy"><p className="tc-kicker">NEXT STEP</p><h1>你的第一位<br/><em>用户是谁？</em></h1>
-      <p className="tc-last-prompt">写下一位愿意接受访谈的人，选一句开场提问。</p>
-      <div className="tc-prompts" role="group" aria-label="选择访谈问题">{firstQuestions.map(([title],i)=><button type="button" key={title} aria-pressed={i===question} onClick={()=>setQuestion(i)}>{title}</button>)}</div>
-      <p key={question} className="tc-question" aria-live="polite">{firstQuestions[question][1]}</p>
+    <div className="tc-closing-copy">
+      <h1>感谢聆听</h1>
+      <h2>跨学科创新小组科研 × 国际竞赛衔接 × 升学申请素材</h2>
+      <p>从学生需求出发，快速回顾项目规划的六个关键问题。</p>
+      <nav className="tc-review" aria-label="重点回顾">
+        {reviewLinks.map(({page,title,text},i)=><a href={tcHref(page)} key={page}>
+          <span>{number(i+1)}</span><strong>{title}</strong><i aria-hidden="true">↩</i>
+          <small>{text}</small>
+        </a>)}
+      </nav>
     </div>
     <TCGallery ids={['summit-pitch']} label="Technovation 赛事现场" className="tc-closing-photo"/>
   </section>
 }
+
+const ringPoster = './assets/tc/glass-ring.webp'
+
+function GlassRing() {
+  const video = useRef<HTMLVideoElement>(null)
+  const [paused, setPaused] = useState(true)
+  const [failed, setFailed] = useState(false)
+  const [reduceMotion, setReduceMotion] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const description = '粉紫色玻璃环斜立在水面上，金色和粉色的光沿环身折射'
+
+  useEffect(() => {
+    const media = matchMedia('(prefers-reduced-motion: reduce)')
+    const sync = () => setReduceMotion(media.matches)
+    media.addEventListener('change', sync)
+    return () => media.removeEventListener('change', sync)
+  }, [])
+
+  function toggle() {
+    const ring = video.current
+    if (!ring) return
+    if (ring.paused) void ring.play().catch(() => setPaused(true))
+    else ring.pause()
+  }
+
+  const label = paused ? '播放玻璃环动画' : '暂停玻璃环动画'
+  return <div className="tc-cover-art">
+    {reduceMotion || failed ? <img src={ringPoster} alt={description}/> : <>
+      <video ref={video} autoPlay loop muted playsInline poster={ringPoster}
+        src="./assets/tc/glass-ring.mp4" aria-label={description}
+        onPlay={() => setPaused(false)} onPause={() => setPaused(true)} onError={() => setFailed(true)}/>
+      <button type="button" onClick={toggle} aria-label={label} title={label}>
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <path d={paused ? 'M5 3 17 10 5 17Z' : 'M5 3H8V17H5ZM12 3H15V17H12Z'}/>
+        </svg>
+      </button>
+    </>}
+  </div>
+}
+
 function Cover() {
-  const [paused,setPaused]=useState(false)
   return <section className="tc-cover">
-    <div className="tc-cover-art"><picture>
-      <source media="(prefers-reduced-motion: reduce)" srcSet="./assets/tc/flame.webp"/>
-      <img src={'./assets/tc/'+(paused?'flame.webp':'flame-loop.webp')} alt="向上燃烧的荧光绿色金属火焰"/>
-    </picture><button type="button" aria-label={paused?'播放火焰动画':'暂停火焰动画'} title={paused?'播放动画':'暂停动画'} onClick={()=>setPaused(v=>!v)}>{paused?'▷':'Ⅱ'}</button></div>
+    <GlassRing/>
     <div className="tc-cover-type"><p className="tc-cover-season"><i/>2026 — 2027</p>
       <h1>Technovation<br/><em>Challenge</em></h1>
-      <h2>美国青少年科技创新挑战赛</h2>
+      <h2>全球青少年科技创新挑战赛</h2>
       <p className="tc-cover-sub">从社区调研到可运行的数字作品</p>
     </div>
     <span className="tc-cover-foot">STEMHUB <b>/</b> 项目培训手册</span>
@@ -97,7 +141,11 @@ export function TCDeck({page}:{page:number}) {
   return <main className={'tc-app'+(small?' tc-compact':'')} aria-label="TC 项目培训演示">
     <div className="tc-frame" style={small?undefined:{width:1440*scale,height:810*scale}}>
       <div className="tc-board" style={small?undefined:{transform:'scale('+scale+')'}}>
-        <header className="tc-mast"><div><b className="tc-mark">TC</b><strong>STEMHUB</strong><i/><span>Technovation Challenge</span></div>
+        <header className="tc-mast">
+          {page === 1 ? <div className="tc-cover-brand">
+            <img className="tc-cover-logo" src="./assets/tc/technovation-challenge.png" alt="Technovation Challenge" width="546" height="182"/>
+            <i/><strong>STEMHUB</strong>
+          </div> : <div><b className="tc-mark">TC</b><strong>STEMHUB</strong><i/><span>Technovation Challenge</span></div>}
           <a href="#workbench"><Icon name="grid"/>工作台</a></header>
         <div className="tc-content" ref={scroll} data-tc-page={page}
           onTouchStart={e=>{

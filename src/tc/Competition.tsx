@@ -68,23 +68,37 @@ function Background() {
 }
 
 const reasons = [
-  {tab:'用户研究',title:'把「浪费很多」变成可以检验的问题',copy:'学生需要向不同地区的评委说明问题影响了谁、现有方案哪里不足，并用用户调研解释产品选择。',example:'请食堂工作人员记录一周剩餐情况，再访谈学生。是分量偏大，还是课间时间不够？两种答案会导向不同的产品。',images:['team-work','booth-exchange']},
-  {tab:'原型迭代',title:'把一次试用变成下一版的设计依据',copy:'团队交付可运行的产品。Junior 与 Senior 组还需展示至少两轮迭代，说明真实用户反馈如何改变方案。',example:'让学生用餐量预订工具完成一次选择。记下他们退出的步骤、调整按钮与份量选项，再比较两版的完成率。',images:['prototype-demo','student-explains']},
-  {tab:'国际评审',title:'把校园实验讲给国际评委听',copy:'Girls 通道从各地选出 15 支全球决赛队伍，受邀到 World Summit 展示作品。地区荣誉、决赛入围与大奖设有教育津贴。',example:'在演示中对照试点前后的剩餐量，交代样本人数、测试天数及菜单变化，再说明哪些结论还需要继续验证。',images:['summit-pitch','judge-panel','student-medals']},
+  {
+    tab: '项目实践', images: ['team-work', 'prototype-demo', 'summit-pitch'],
+    points: [
+      ['研究真实问题', '查阅资料、实地观察，通过访谈和问卷了解用户需求。把生活中的观察转化为可以验证的研究问题。'],
+      ['产品开发与验证', '用编程、AI、建模或硬件设计搭建原型，邀请真实用户试用。根据反馈改进功能，展示作品如何解决问题。'],
+      ['国际化项目经历', '按 TC 赛季要求准备技术作品与英文材料。符合资格并完成提交的团队可进入国际竞赛评审流程。'],
+    ],
+  },
+  {
+    tab: '综合提升', images: ['student-explains', 'booth-exchange', 'judge-panel'],
+    points: [
+      ['学科知识拓展', '从课题出发，结合物理、化学、生物与计算机科学知识。引入商业和社会科学视角，分析用户需求与应用场景。'],
+      ['综合能力提升', '按分工练习调研、编程建模、交互与视觉设计、商业分析和写作。通过协调进度与分工，学习团队协作和项目管理。'],
+      ['申请背景丰富', '整理个人贡献、成果与反思，作为活动列表、简历和文书素材。参赛、获奖及领导经历按实际情况呈现。'],
+    ],
+  },
 ]
 
 function Value() {
   const [selected,setSelected]=useState(0)
   const reason=reasons[selected]
-  return <section className="tc-wine tc-comp-slide">
-    <TCHeading kicker="02 / WHY TAKE PART" title="为什么值得参加？" lead="以「减少校园午餐浪费」为课堂示例，看看一项观察如何发展成有用户、有证据、能向评委展示的作品。"/>
+  return <section className="tc-wine tc-comp-slide tc-comp-value">
+    <TCHeading kicker="02 / WHY TAKE PART" title="为什么值得参加？" lead="从真实问题出发，完成跨学科创新小组科研，积累专业探索、项目实践与申请素材。"/>
     <div className="tc-comp-layout">
       <div className="tc-comp-info">
         <Switches labels={reasons.map(item=>item.tab)} selected={selected} onSelect={setSelected} controls="tc-reason" label="切换能力主题"/>
-        <article key={selected} id="tc-reason" aria-live="polite" className="tc-comp-reason tc-comp-enter">
-          <h2>{reason.title}</h2><p>{reason.copy}</p>
-          <div className="tc-comp-example"><b>课堂示例</b><p>{reason.example}</p></div>
-        </article>
+        <div key={selected} id="tc-reason" aria-live="polite" className="tc-comp-reasons tc-comp-enter">
+          {reason.points.map(([title,body],i)=><article key={title}>
+            <span>0{i+1}</span><h2>{title}</h2><p>{body}</p>
+          </article>)}
+        </div>
       </div>
       <TCGallery ids={reason.images} label="从用户研究到路演" className="tc-comp-gallery"/>
     </div>
@@ -108,15 +122,20 @@ function Timeline() {
     <div className="tc-comp-layout">
       <div className="tc-comp-info">
         <div className="tc-comp-deadlines">
-          <div><h3>学生、导师及团队注册截止</h3><p><strong>03.12</strong><b>07:59</b></p><small>北京时间 · 3 月 11 日 23:59 UTC</small></div>
-          <div><h3>作品提交截止</h3><p><strong>05.06</strong><b>08:00</b></p><small>北京时间 · 5 月 5 日 17:00 PDT</small></div>
+          <div><h3>学生、导师及团队注册截止</h3><p><strong>03.12</strong><b>07:59</b><span>北京时间</span></p><small>（2027 年 3 月 11 日 23:59 UTC）</small></div>
+          <div><h3>作品提交截止</h3><p><strong>05.06</strong><b>08:00</b><span>北京时间</span></p><small>（2027 年 5 月 5 日 17:00 PDT）</small></div>
         </div>
         <div role="group" aria-label="逐项查看评审日程" className="tc-comp-judging">{judgingDates.map(({date,title},i)=>
           <button type="button" key={title} aria-pressed={i===selected} aria-controls="tc-stage-detail" onClick={()=>setSelected(i)}><span>{date}</span><strong>{title}</strong></button>)}</div>
         <div id="tc-stage-detail" aria-live="polite" className="tc-comp-stage-detail tc-comp-enter" key={selected}><b>{stage.title}</b><p>{stage.detail}</p></div>
-        <p className="tc-comp-coaching"><strong>3 月冲刺班</strong> 建议开班前完成注册与组队，确定初步选题，并预约首批访谈。</p>
+        <p className="tc-comp-coaching"><strong>3 月冲刺班</strong> 开班前建议完成注册、组队和选题。约 1 个月集中完成核心科研实践，再按 5 月提交节点完善材料。</p>
       </div>
       <TCGallery ids={stage.images} label="历届活动影像" className="tc-comp-gallery"/>
+    </div>
+    <div className="tc-comp-plans" aria-label="重点推荐">
+      <article><h3>G11 下学期</h3><p>完成一次科研与创新实践，记录个人贡献，为本科申请积累素材。</p></article>
+      <article><h3>G10–G11 夏校申请</h3><p>按意向专业选题，结合截止日期准备阶段成果。截止较早可优先考虑 1 月班。</p></article>
+      <article><h3>国际考试规划</h3><p>提前安排用户测试与材料提交，为 5–6 月大考留出复习时间。</p></article>
     </div>
     <footer className="tc-comp-sources"><Source href={official.competition}>查看官方赛历</Source></footer>
   </section>
@@ -128,20 +147,20 @@ const eligibilityImages = [['booth-exchange','global-group'],['team-work','stude
 function Eligibility() {
   const [tab,setTab]=useState(0)
   return <section className="tc-paper tc-comp-slide tc-comp-eligibility">
-    <TCHeading kicker="04 / ELIGIBILITY" title="谁可以参加，如何组队？" lead="8–18 岁可参赛，每队 1–5 人，每位学生限加入一支队伍。平台按年龄与团队成员构成确定组别和通道。"/>
+    <TCHeading kicker="04 / ELIGIBILITY" title="谁可以参加，如何组队？" lead="8–18 岁可参赛，每队 1–5 人，每位学生限加入一支队伍。本项目重点面向 13–18 岁的 Junior 与 Senior 组，按队伍构成匹配通道。"/>
     <div className="tc-comp-layout">
       <div className="tc-comp-info">
         <Switches labels={eligibilityTabs} selected={tab} onSelect={setTab} controls="tc-comp-guide" label="参赛要求主题"/>
         <div className="tc-comp-guide tc-comp-enter" id="tc-comp-guide" aria-live="polite" key={tab}>
           {tab===0 && <>
             <h2>按最年长队员在 2027 年 8 月 1 日的年龄分组</h2>
-            <dl className="tc-comp-ages">{[['Beginner','8–12'],['Junior','13–15'],['Senior','16–18']].map(([group,age])=><div key={group}><dt>{group}</dt><dd>{age}<small> 岁</small></dd></div>)}</dl>
+            <dl className="tc-comp-ages">{[['Beginner','8–12'],['Junior','13–15'],['Senior','16–18']].map(([group,age])=><div key={group}><dt>{group}</dt><dd>{group==='Beginner'?age:<strong>{age}</strong>}<small> 岁</small></dd></div>)}</dl>
             <div className="tc-comp-row"><b>Girls Track</b><p>面向女生团队，也欢迎希望在女性认同环境中参赛的非二元性别、性别流动及跨性别成员。</p></div>
             <div className="tc-comp-row"><b>Co-ed / Mixed</b><p>面向混合团队或男生团队。两条通道分别评审，同一年龄组按相同要求提交。</p></div>
           </>}
           {tab===1 && <>
             <h2>每位队员都要完成个人注册</h2>
-            <div className="tc-comp-row"><b>组建团队</b><p>可跨校、跨国组队，通过当地 Chapter、Club 或线上参与。官方课程、注册及提交免费。</p></div>
+            <div className="tc-comp-row"><b>组建团队</b><p>可跨校、跨国组队，通过当地 Chapter、Club 或线上参与。<strong className="tc-comp-free">官方课程、注册及提交免费</strong>本项目的辅导安排另行说明。</p></div>
             <div className="tc-comp-row"><b>个人资料</b><p>在官方平台填写所在地、年龄等信息，完成家长同意流程，并核对团队成员名单。</p></div>
             <div className="tc-comp-row"><b>监护人同意</b><p>年龄基准日未满 16 岁的学生，填写姓名、照片、位置等可识别信息前，须先取得监护人同意。</p></div>
             <Source href={official.platform}>前往官方注册平台</Source>

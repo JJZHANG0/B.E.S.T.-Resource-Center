@@ -163,3 +163,28 @@
 .tc-compact .tcsub-scenes button {padding:9px 7px}
 .tc-compact .tcsub-scenes button strong {font-size:19px}
 .tc-compact .tcsub-scenes button small {font-size:16px}
+
+.tcsub-manifest{grid-template-columns:1.28fr 1fr;gap:36px}
+.tcsub-file{grid-template-columns:50px 1fr;padding:9px 0}
+.tcsub-file h2{font-size:22px}
+.tcsub-file p{font-size:18px;margin-top:3px;line-height:1.42}
+.tcsub-file p.tcsub-skills{font-size:16px;color:var(--wine);margin-top:5px}
+.tcsub-skills b{background:#dfed9b;color:var(--plum);padding:1px 5px;margin-right:8px;white-space:nowrap}
+.tcsub-video{gap:14px;padding-block:30px}
+.tcsub-video-grid .tc-studio-image{--tc-gallery-height:197px}
+.tcsub-video .tcsub-edit{padding-block:14px}
+.tcsub-video .tcsub-scenes{margin-top:12px}
+.tcsub-video-focus p{font-size:19px;line-height:1.45}
+.tcsub-impact{border-top:1px solid #76526d;padding-top:13px}
+.tcsub-impact h2{font-size:23px}
+.tcsub-impact h2 span{font-size:16px;color:#dbbdcf;font-weight:500;margin-left:9px}
+.tcsub-impact p{font-size:18px;margin:6px 0 10px}
+.tcsub-impact ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.tcsub-impact li{font-size:16px;background:#512146;padding:6px 12px;color:#ecf593}
+.tcsub-impact li span{font-size:15px;color:#f0e6ed;margin-left:4px}
+.tcsub-video .tcsub-footer{padding-top:9px}
+.tc-compact .tcsub-impact h2 span{display:block;margin:4px 0}
+.tc-compact .tcsub-impact p{font-size:16px}
+.tc-compact .tcsub-impact li{font-size:14px;padding:6px 8px}
+.tc-compact .tcsub-impact li span{font-size:13px}
+.tc-compact .tcsub-file p.tcsub-skills{font-size:15px}

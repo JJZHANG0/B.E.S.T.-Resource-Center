@@ -19,8 +19,7 @@ const captions = {
 } as const
 
 export type StudioSubject = keyof typeof captions
-export function StudioImage({subject,photoIds=[],label}:{subject:StudioSubject;photoIds?:readonly string[];label?:string}) {
-  const caption=captions[subject]
+export function StudioImage({subject,photoIds=[],label,caption=captions[subject]}:{subject:StudioSubject;photoIds?:readonly string[];label?:string;caption?:string}) {
   const teachingImage={src:'./assets/tc/studio/'+subject+'.svg',caption,credit:'STEMHUB 原创教学示意'}
   const photos=photoIds.map(id=>tcPhotos[id]).filter(Boolean).map(photo=>({
     ...photo,caption:'Technovation 官方手册现场图 · '+photo.caption,
